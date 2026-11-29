@@ -2,16 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { getDirection, isLocale, locales } from "@/i18n/config";
-
-export const metadata: Metadata = {
-  title: {
-    default: "IQRAA — La connaissance à portée de page.",
-    template: "%s | IQRAA",
-  },
-  description:
-    "IQRAA, bibliothèque numérique islamique. Découvrez des ouvrages à lire en ligne.",
-  applicationName: "IQRAA",
-};
+import { getDictionary } from "@/i18n/dictionaries";
 
 export const dynamicParams = false;
 
@@ -23,6 +14,39 @@ type LocaleLayoutProps = Readonly<{
   children: React.ReactNode;
   params: Promise<{ locale: string }>;
 }>;
+
+export async function generateMetadata({
+  params,
+}: Pick<LocaleLayoutProps, "params">): Promise<Metadata> {
+  const { locale: rawLocale } = await params;
+
+  if (!isLocale(rawLocale)) {
+    return {};
+  }
+
+  const dictionary = getDictionary(rawLocale);
+
+  return {
+    title: {
+      absolute: dictionary.metadata.title,
+    },
+    description: dictionary.metadata.description,
+    alternates: {
+      languages: {
+        fr: "/fr",
+        ar: "/ar",
+        en: "/en",
+      },
+    },
+    openGraph: {
+      title: dictionary.metadata.title,
+      description: dictionary.metadata.description,
+      siteName: "IQRAA",
+      type: "website",
+      locale: rawLocale,
+    },
+  };
+}
 
 export default async function LocaleLayout({ children, params }: LocaleLayoutProps) {
   const { locale } = await params;

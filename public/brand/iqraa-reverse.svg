@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 190" role="img" aria-labelledby="title desc">
+  <title id="title">IQRAA — اقرأ</title>
+  <desc id="desc">Version blanche et or du logo IQRAA pour fonds verts.</desc>
+  <g transform="translate(18 15)">
+    <circle cx="80" cy="80" r="72" fill="none" stroke="#C8A45D" stroke-width="2"/>
+    <path d="M32 94 Q56 74 80 93 Q104 74 128 94 L128 120 Q104 102 80 120 Q56 102 32 120 Z" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M80 93 V120" stroke="#C8A45D" stroke-width="3"/>
+    <text x="80" y="73" text-anchor="middle" fill="#FFFFFF" font-size="37" font-family="Amiri, Noto Naskh Arabic, serif">اقرأ</text>
+  </g>
+  <g transform="translate(190 0)">
+    <text x="0" y="103" fill="#FFFFFF" font-size="78" font-weight="800" letter-spacing="11" font-family="Manrope, Arial, sans-serif">IQRAA</text>
+    <path d="M3 128 H430" stroke="#C8A45D" stroke-width="3"/>
+    <text x="4" y="158" fill="#FFFFFF" font-size="15" font-weight="700" letter-spacing="4" font-family="Manrope, Arial, sans-serif">BIBLIOTHÈQUE NUMÉRIQUE</text>
+    <text x="4" y="184" fill="#F7E8C2" font-size="14" font-family="Manrope, Arial, sans-serif">La connaissance à portée de page.</text>
+  </g>
+</svg>

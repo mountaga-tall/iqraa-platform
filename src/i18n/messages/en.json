@@ -1,0 +1,39 @@
+{
+  "brand": {
+    "descriptor": "Digital Library",
+    "tagline": "Knowledge, one page at a time."
+  },
+  "nav": {
+    "home": "Home",
+    "catalogue": "Catalogue",
+    "about": "About",
+    "account": "My account",
+    "language": "Language"
+  },
+  "hero": {
+    "eyebrow": "Your Islamic digital library",
+    "title": "Discover knowledge, one page at a time.",
+    "description": "Explore a curated selection of books in an immersive online reading experience designed for every screen.",
+    "primaryCta": "Explore the catalogue",
+    "secondaryCta": "Discover IQRAA"
+  },
+  "catalogue": {
+    "eyebrow": "The library",
+    "title": "Reading that nurtures knowledge",
+    "description": "Every book is offered individually and added to your library after your purchase is verified.",
+    "emptyTitle": "The catalogue is taking shape",
+    "emptyDescription": "The first IQRAA titles will be available soon."
+  },
+  "values": {
+    "readingTitle": "Immersive reading",
+    "readingText": "Turn through your books online.",
+    "accessTitle": "Your library",
+    "accessText": "Keep access to the books you have purchased.",
+    "languagesTitle": "Three languages",
+    "languagesText": "An interface in French, Arabic and English."
+  },
+  "footer": {
+    "note": "A digital library dedicated to reading and sharing knowledge.",
+    "rights": "All rights reserved."
+  }
+}

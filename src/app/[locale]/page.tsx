@@ -21,7 +21,11 @@ export default async function HomePage({ params }: HomePageProps) {
 
   return (
     <>
-      <SiteHeader locale={locale} nav={t.nav} />
+      <SiteHeader
+        locale={locale}
+        nav={t.nav}
+        brandDescriptor={t.brand.descriptor}
+      />
       <main>
         <section className="hero">
           <div className="hero-pattern" aria-hidden="true" />

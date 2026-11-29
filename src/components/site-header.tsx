@@ -6,9 +6,10 @@ import { LanguageSwitcher } from "./language-switcher";
 type SiteHeaderProps = {
   locale: Locale;
   nav: Dictionary["nav"];
+  brandDescriptor: string;
 };
 
-export function SiteHeader({ locale, nav }: SiteHeaderProps) {
+export function SiteHeader({ locale, nav, brandDescriptor }: SiteHeaderProps) {
   return (
     <header className="site-header">
       <div className="container header-inner">
@@ -16,11 +17,11 @@ export function SiteHeader({ locale, nav }: SiteHeaderProps) {
           <span className="brand-calligraphy" lang="ar" dir="rtl">اقرأ</span>
           <span className="brand-wordmark">
             <strong>IQRAA</strong>
-            <small>{nav.catalogue === "الفهرس" ? "مكتبة رقمية" : "BIBLIOTHÈQUE NUMÉRIQUE"}</small>
+            <small>{brandDescriptor}</small>
           </span>
         </Link>
 
-        <nav className="main-nav" aria-label="Navigation principale">
+        <nav className="main-nav" aria-label={nav.home}>
           <Link href={`/${locale}`}>{nav.home}</Link>
           <Link href={`/${locale}#catalogue`}>{nav.catalogue}</Link>
           <Link href={`/${locale}#about`}>{nav.about}</Link>

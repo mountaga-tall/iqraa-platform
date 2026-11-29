@@ -1,0 +1,39 @@
+{
+  "brand": {
+    "descriptor": "Bibliothèque numérique",
+    "tagline": "La connaissance à portée de page."
+  },
+  "nav": {
+    "home": "Accueil",
+    "catalogue": "Catalogue",
+    "about": "À propos",
+    "account": "Mon espace",
+    "language": "Langue"
+  },
+  "hero": {
+    "eyebrow": "Votre bibliothèque numérique islamique",
+    "title": "Le savoir se découvre page après page.",
+    "description": "Explorez une sélection d’ouvrages à lire en ligne dans une expérience de lecture immersive, pensée pour tous vos écrans.",
+    "primaryCta": "Explorer le catalogue",
+    "secondaryCta": "Découvrir IQRAA"
+  },
+  "catalogue": {
+    "eyebrow": "La bibliothèque",
+    "title": "Des lectures qui nourrissent le savoir",
+    "description": "Chaque ouvrage est proposé individuellement et rejoint votre bibliothèque après validation de votre achat.",
+    "emptyTitle": "Le catalogue se prépare",
+    "emptyDescription": "Les premiers ouvrages IQRAA seront bientôt disponibles."
+  },
+  "values": {
+    "readingTitle": "Lecture immersive",
+    "readingText": "Feuilletez vos ouvrages directement en ligne.",
+    "accessTitle": "Votre bibliothèque",
+    "accessText": "Retrouvez durablement les livres que vous avez acquis.",
+    "languagesTitle": "Trois langues",
+    "languagesText": "Une interface en français, arabe et anglais."
+  },
+  "footer": {
+    "note": "Une bibliothèque numérique dédiée à la lecture et à la transmission du savoir.",
+    "rights": "Tous droits réservés."
+  }
+}

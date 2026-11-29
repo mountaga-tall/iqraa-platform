@@ -28,7 +28,7 @@ export function SiteHeader({ locale, nav, brandDescriptor }: SiteHeaderProps) {
         </nav>
 
         <div className="header-actions">
-          <LanguageSwitcher locale={locale} />
+          <LanguageSwitcher locale={locale} label={nav.language} />
           <Link className="button button-small button-outline" href={`/${locale}#account`}>
             {nav.account}
           </Link>

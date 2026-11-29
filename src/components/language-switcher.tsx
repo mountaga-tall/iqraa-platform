@@ -3,11 +3,12 @@ import { locales, localeNames, type Locale } from "@/i18n/config";
 
 type LanguageSwitcherProps = {
   locale: Locale;
+  label: string;
 };
 
-export function LanguageSwitcher({ locale }: LanguageSwitcherProps) {
+export function LanguageSwitcher({ locale, label }: LanguageSwitcherProps) {
   return (
-    <nav className="language-switcher" aria-label="Language">
+    <nav className="language-switcher" aria-label={label}>
       {locales.map((code) => (
         <Link
           key={code}

@@ -5,28 +5,20 @@ import { SiteHeader } from "@/components/site-header";
 import { getDictionary } from "@/i18n/dictionaries";
 import { isLocale } from "@/i18n/config";
 
-type HomePageProps = {
-  params: Promise<{ locale: string }>;
-};
+type HomePageProps = { params: Promise<{ locale: string }> };
 
 export default async function HomePage({ params }: HomePageProps) {
   const { locale: rawLocale } = await params;
-
-  if (!isLocale(rawLocale)) {
-    notFound();
-  }
+  if (!isLocale(rawLocale)) notFound();
 
   const locale = rawLocale;
   const t = getDictionary(locale);
 
   return (
     <>
-      <SiteHeader
-        locale={locale}
-        nav={t.nav}
-        brandDescriptor={t.brand.descriptor}
-      />
-      <main>
+      <a className="skip-link" href="#main-content">{t.a11y.skipToContent}</a>
+      <SiteHeader locale={locale} nav={t.nav} brandDescriptor={t.brand.descriptor} />
+      <main id="main-content">
         <section className="hero">
           <div className="hero-pattern" aria-hidden="true" />
           <div className="container hero-content">
@@ -36,16 +28,12 @@ export default async function HomePage({ params }: HomePageProps) {
             <p className="hero-description">{t.hero.description}</p>
             <div className="hero-actions">
               <Link className="button button-gold" href={`/${locale}#catalogue`}>
-                {t.hero.primaryCta}
-                <span aria-hidden="true">↗</span>
+                {t.hero.primaryCta}<span aria-hidden="true">↗</span>
               </Link>
-              <Link className="text-link" href={`/${locale}#about`}>
-                {t.hero.secondaryCta}
-              </Link>
+              <Link className="text-link" href={`/${locale}#about`}>{t.hero.secondaryCta}</Link>
             </div>
             <div className="hero-seal" aria-hidden="true">
-              <span lang="ar">اقرأ</span>
-              <small>IQRAA</small>
+              <span lang="ar">اقرأ</span><small>IQRAA</small>
             </div>
           </div>
         </section>
@@ -70,20 +58,26 @@ export default async function HomePage({ params }: HomePageProps) {
             <div className="value-grid">
               <article className="value-card">
                 <span className="value-icon" aria-hidden="true">❧</span>
-                <h3>{t.values.readingTitle}</h3>
-                <p>{t.values.readingText}</p>
+                <h3>{t.values.readingTitle}</h3><p>{t.values.readingText}</p>
               </article>
               <article className="value-card">
                 <span className="value-icon" aria-hidden="true">◈</span>
-                <h3>{t.values.accessTitle}</h3>
-                <p>{t.values.accessText}</p>
+                <h3>{t.values.accessTitle}</h3><p>{t.values.accessText}</p>
               </article>
               <article className="value-card">
                 <span className="value-icon" aria-hidden="true">✧</span>
-                <h3>{t.values.languagesTitle}</h3>
-                <p>{t.values.languagesText}</p>
+                <h3>{t.values.languagesTitle}</h3><p>{t.values.languagesText}</p>
               </article>
             </div>
+          </div>
+        </section>
+
+        <section className="account-section" id="account">
+          <div className="container account-panel">
+            <span className="eyebrow">{t.account.eyebrow}</span>
+            <h2>{t.account.title}</h2>
+            <p>{t.account.description}</p>
+            <span className="account-status">{t.account.status}</span>
           </div>
         </section>
       </main>

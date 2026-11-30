@@ -12,7 +12,15 @@
     "catalogue": "Catalogue",
     "about": "About",
     "account": "My account",
-    "language": "Language"
+    "language": "Language",
+    "navigation": "Main navigation"
+  },
+  "a11y": { "skipToContent": "Skip to content" },
+  "account": {
+    "eyebrow": "Customer area",
+    "title": "Your personal library is taking shape.",
+    "description": "Account creation and access to purchased books will be enabled when the platform opens.",
+    "status": "Coming soon"
   },
   "hero": {
     "eyebrow": "Your Islamic digital library",

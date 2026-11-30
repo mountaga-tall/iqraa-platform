@@ -7,11 +7,9 @@
 /.next/
 /out/
 /build/
-
-# Production
 /dist
 
-# Local environment
+# Local environment and secrets
 .env
 .env.*
 !.env.example
@@ -33,8 +31,9 @@ Thumbs.db
 /playwright-report
 /test-results
 
-# Private book sources and customer/payment files
+# Private books, uploads and payment evidence
 /private-books/
 /uploads/
 /payment-proofs/
+/storage/
 *.pdf

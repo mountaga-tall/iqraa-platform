@@ -12,7 +12,15 @@
     "catalogue": "Catalogue",
     "about": "À propos",
     "account": "Mon espace",
-    "language": "Langue"
+    "language": "Langue",
+    "navigation": "Navigation principale"
+  },
+  "a11y": { "skipToContent": "Aller au contenu" },
+  "account": {
+    "eyebrow": "Espace client",
+    "title": "Votre bibliothèque personnelle se prépare.",
+    "description": "La création de compte et l'accès aux ouvrages achetés seront activés lors de l'ouverture de la plateforme.",
+    "status": "Ouverture prochaine"
   },
   "hero": {
     "eyebrow": "Votre bibliothèque numérique islamique",

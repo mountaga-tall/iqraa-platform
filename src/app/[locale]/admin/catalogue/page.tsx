@@ -6,6 +6,8 @@ import { createBookAction, publishBookAction } from "../catalogue-actions";
 
 type AdminBook = { id: string; slug: string; status: string; price_xof: number; book_translations: { locale: string; title: string }[] | null; book_pages: { id: string }[] | null };
 
+export const dynamic = "force-dynamic";
+
 type Props = { params: Promise<{ locale: string }>; searchParams: Promise<{ error?: string; created?: string; result?: string }> };
 export default async function AdminCataloguePage({ params, searchParams }: Props) {
   const { locale: raw } = await params;

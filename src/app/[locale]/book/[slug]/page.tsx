@@ -27,7 +27,7 @@ export default async function BookDetailPage({ params }: Props) {
     <>
       <SiteHeader locale={rawLocale} nav={dictionary.nav} brandDescriptor={dictionary.brand.descriptor} />
       <main className="container iqraa-book-detail">
-        <div className="iqraa-book-detail-cover"><Image src={`/api/catalogue/${book.id}/cover`} alt="" width={600} height={800} unoptimized /></div>
+        <div className="iqraa-book-detail-cover">{book.cover_object_key ? <Image src={`/api/catalogue/${book.id}/cover`} alt="" width={600} height={800} unoptimized /> : <div className="iqraa-book-cover-placeholder" aria-hidden="true">اقرأ<br />IQRAA</div>}</div>
         <section className="iqraa-book-detail-copy">
           <span className="eyebrow">{book.original_language.toUpperCase()}</span>
           <h1>{text.title}</h1>

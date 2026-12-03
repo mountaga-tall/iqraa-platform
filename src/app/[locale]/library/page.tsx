@@ -5,9 +5,9 @@ import { signOutAction } from "../auth-actions";
 import { isLocale } from "@/i18n/config";
 
 const labels = {
-  fr: { title: "Ma bibliothèque", intro: "Retrouvez ici les ouvrages dont le paiement a été validé.", empty: "Votre bibliothèque est encore vide.", open: "Lire en ligne", back: "Accueil", orders: "Mes commandes", profile: "Mon profil", signout: "Déconnexion", suspended: "Accès suspendu" },
-  en: { title: "My library", intro: "Find the books whose payment has been approved.", empty: "Your library is empty for now.", open: "Read online", back: "Home", orders: "My orders", profile: "My profile", signout: "Sign out", suspended: "Access suspended" },
-  ar: { title: "مكتبتي", intro: "ستجد هنا الكتب التي تم تأكيد دفعها.", empty: "مكتبتك فارغة حالياً.", open: "اقرأ عبر الإنترنت", back: "الرئيسية", orders: "طلباتي", profile: "ملفي الشخصي", signout: "تسجيل الخروج", suspended: "تم تعليق الوصول" }
+  fr: { title: "Ma bibliothèque", intro: "Retrouvez ici les ouvrages dont le paiement a été validé.", empty: "Votre bibliothèque est encore vide.", open: "Lire en ligne", back: "Accueil", orders: "Mes commandes", profile: "Mon profil", notifications: "Notifications", signout: "Déconnexion", suspended: "Accès suspendu" },
+  en: { title: "My library", intro: "Find the books whose payment has been approved.", empty: "Your library is empty for now.", open: "Read online", back: "Home", orders: "My orders", profile: "My profile", notifications: "Notifications", signout: "Sign out", suspended: "Access suspended" },
+  ar: { title: "مكتبتي", intro: "ستجد هنا الكتب التي تم تأكيد دفعها.", empty: "مكتبتك فارغة حالياً.", open: "اقرأ عبر الإنترنت", back: "الرئيسية", orders: "طلباتي", profile: "ملفي الشخصي", notifications: "الإشعارات", signout: "تسجيل الخروج", suspended: "تم تعليق الوصول" }
 } as const;
 
 type LibraryEntitlement = {
@@ -53,6 +53,7 @@ export default async function LibraryPage({ params }: Props) {
     <div className="library-actions">
       <Link className="button button-small button-outline" href={`/${raw}/orders`}>{t.orders}</Link>
       <Link className="button button-small button-outline" href={`/${raw}/profile`}>{t.profile}</Link>
+      <Link className="button button-small button-outline" href={`/${raw}/notifications`}>{t.notifications}</Link>
       <form action={signOutAction}><input type="hidden" name="locale" value={raw} /><button className="button button-small button-outline" type="submit">{t.signout}</button></form>
     </div>
     {books.length === 0 ? <div className="catalogue-empty"><h2>{t.empty}</h2></div> :

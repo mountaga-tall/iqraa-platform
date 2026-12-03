@@ -30,11 +30,12 @@ export default async function BookReaderPage({ params }: Props) {
 
   const { data: progress } = await supabase.from("reading_progress").select("last_page").eq("user_id", profile.id).eq("book_id", bookId).maybeSingle();
   const { data: book } = await supabase.from("books")
-    .select("id, book_translations(title), book_pages(page_number, object_key)")
+    .select("id, book_translations(title, locale), book_pages(page_number, object_key)")
     .eq("id", bookId).maybeSingle();
   if (!book) notFound();
 
-  const translation = (book.book_translations as { title: string }[] | null)?.[0];
+  const translations = (book.book_translations as { title: string; locale: string }[] | null) ?? [];
+  const translation = translations.find((item) => item.locale === locale) ?? translations[0];
   const rows = (book.book_pages as { page_number: number; object_key: string }[] | null) ?? [];
   rows.sort((a, b) => a.page_number - b.page_number);
   const pages: FlipbookPage[] = rows.map((row) => ({

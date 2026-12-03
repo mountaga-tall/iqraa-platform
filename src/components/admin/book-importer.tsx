@@ -18,7 +18,7 @@ export function BookImporter({ bookId, title }: Props) {
 
   async function importPdf(formData: FormData) {
     const file = formData.get("pdf");
-    if (!(file instanceof File) || file.type !== "application/pdf") {
+    if (!(file instanceof File) || (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf"))) {
       setStatus("Choisissez un fichier PDF valide.");
       return;
     }

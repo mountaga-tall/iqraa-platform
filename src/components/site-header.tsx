@@ -24,12 +24,12 @@ export function SiteHeader({ locale, nav, brandDescriptor }: SiteHeaderProps) {
         </Link>
         <nav className="main-nav" aria-label={nav.navigation}>
           <Link href={`/${locale}`}>{nav.home}</Link>
-          <Link href={`/${locale}#catalogue`}>{nav.catalogue}</Link>
+          <Link href={`/${locale}/catalogue`}>{nav.catalogue}</Link>
           <Link href={`/${locale}#about`}>{nav.about}</Link>
         </nav>
         <div className="header-actions">
           <LanguageSwitcher locale={locale} label={nav.language} />
-          <Link className="button button-small button-outline" href={`/${locale}#account`}>
+          <Link className="button button-small button-outline" href={`/${locale}/account`}>
             {nav.account}
           </Link>
         </div>

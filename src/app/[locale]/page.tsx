@@ -27,7 +27,7 @@ export default async function HomePage({ params }: HomePageProps) {
             <h1>{t.hero.title}</h1>
             <p className="hero-description">{t.hero.description}</p>
             <div className="hero-actions">
-              <Link className="button button-gold" href={`/${locale}#catalogue`}>
+              <Link className="button button-gold" href={`/${locale}/catalogue`}>
                 {t.hero.primaryCta}<span aria-hidden="true">↗</span>
               </Link>
               <Link className="text-link" href={`/${locale}#about`}>{t.hero.secondaryCta}</Link>

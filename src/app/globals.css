@@ -632,3 +632,84 @@ html[lang="ar"] .hero h1 {
     gap: 17px;
   }
 }
+
+
+/* Protected online reader */
+.iqraa-reader { width: min(100%, 1120px); margin-inline: auto; padding: 24px; background: #f6f4eb; border: 1px solid var(--iqra-line); border-radius: 18px; color: var(--iqra-ink); }
+.iqraa-reader-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.iqraa-reader-heading span { color: var(--iqra-olive); font-size: 10px; font-weight: 850; letter-spacing: .15em; text-transform: uppercase; }
+.iqraa-reader-heading h1 { margin: 4px 0 0; color: var(--iqra-green-deep); font-size: clamp(18px, 3vw, 25px); }
+.iqraa-reader-heading strong { color: var(--iqra-olive-dark); font-size: 12px; white-space: nowrap; }
+.iqraa-reader-stage { display: flex; align-items: center; justify-content: center; gap: 16px; min-height: 420px; overflow: hidden; }
+.iqraa-reader-book { width: min(100%, 840px); transform-origin: center center; transition: transform .2s ease; }
+.iqraa-page-flip { margin-inline: auto; }
+.iqraa-flip-page { overflow: hidden; background: #fffdf7; }
+.iqraa-page-paper { position: relative; width: 100%; height: 100%; overflow: hidden; background: #fffdf7; box-shadow: inset 0 0 18px rgb(36 39 31 / 5%); }
+.iqraa-page-paper img { display: block; width: 100%; height: 100%; object-fit: contain; user-select: none; -webkit-user-drag: none; }
+.iqraa-page-number { position: absolute; bottom: 8px; inset-inline-end: 12px; color: #777; font-size: 10px; }
+.iqraa-page-error { display: grid; place-items: center; height: 100%; padding: 20px; color: #7b493c; text-align: center; font-size: 13px; }
+.iqraa-reader-arrow { width: 42px; height: 42px; flex: 0 0 42px; border: 1px solid #d6d4c7; border-radius: 50%; background: #fffdf7; color: var(--iqra-green-deep); font-size: 28px; cursor: pointer; }
+.iqraa-reader-arrow:disabled, .iqraa-reader-controls button:disabled { opacity: .35; cursor: not-allowed; }
+.iqraa-reader-controls { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.iqraa-reader-controls button, .iqraa-reader-jump input { min-height: 38px; padding: 0 12px; border: 1px solid #d6d4c7; border-radius: 8px; background: #fffdf7; color: var(--iqra-green-deep); font: inherit; font-size: 12px; cursor: pointer; }
+.iqraa-reader-jump { display: inline-flex; align-items: center; gap: 7px; color: var(--iqra-muted); font-size: 12px; }
+.iqraa-reader-jump input { width: 64px; cursor: text; }
+.iqraa-reader-notice { padding: 9px 12px; border-radius: 8px; background: #f9e9df; color: #743d2c; font-size: 12px; }
+.iqraa-reader:fullscreen { width: 100%; height: 100%; padding: 22px; overflow: auto; background: #f6f4eb; }
+@media (max-width: 680px) {
+  .iqraa-reader { padding: 14px 10px; border-radius: 12px; }
+  .iqraa-reader-heading { align-items: flex-start; flex-direction: column; gap: 5px; }
+  .iqraa-reader-stage { gap: 5px; min-height: 300px; }
+  .iqraa-reader-arrow { width: 32px; height: 32px; flex-basis: 32px; font-size: 22px; }
+  .iqraa-reader-book { min-width: 0; }
+  .iqraa-reader-controls { gap: 6px; }
+  .iqraa-reader-controls button { min-height: 34px; padding-inline: 9px; }
+}
+
+
+/* Authentication and commerce */
+.iqraa-auth-shell { width: min(100% - 36px, 520px); min-height: 100vh; margin-inline: auto; display: flex; flex-direction: column; justify-content: center; padding-block: 42px; }
+.iqraa-auth-shell > .text-link { color: var(--iqra-green); margin-bottom: 20px; }
+.iqraa-auth-shell > p { color: var(--iqra-muted); text-align: center; font-size: 13px; }
+.iqraa-auth-shell > p a { color: var(--iqra-green); font-weight: 800; text-decoration: underline; }
+.iqraa-auth-form { display: grid; gap: 16px; padding: clamp(24px, 5vw, 42px); border: 1px solid var(--iqra-line); border-radius: 18px; background: #fff; box-shadow: var(--iqra-shadow); }
+.iqraa-auth-form h1 { margin: 0 0 8px; color: var(--iqra-green-deep); font-size: clamp(25px, 5vw, 34px); line-height: 1.2; }
+.iqraa-auth-form label, .iqraa-payment-form label { display: grid; gap: 6px; color: var(--iqra-ink); font-size: 13px; font-weight: 700; }
+.iqraa-auth-form input, .iqraa-payment-form input, .iqraa-payment-form select { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid #d8d8ca; border-radius: 8px; background: #fffdf7; color: var(--iqra-ink); font: inherit; }
+.iqraa-form-error { color: #a33b2d; font-size: 12px; }
+.iqraa-form-success { color: var(--iqra-green); font-size: 12px; }
+.iqraa-book-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.iqraa-book-card { overflow: hidden; border: 1px solid var(--iqra-line); border-radius: 14px; background: #fff; box-shadow: 0 8px 26px rgb(36 39 31 / 4%); }
+.iqraa-book-cover { display: grid; place-items: center; aspect-ratio: 3 / 4; background: linear-gradient(145deg, #e9e4d1, #f9f7ef); color: var(--iqra-green); }
+.iqraa-book-cover img { width: 100%; height: 100%; object-fit: contain; }
+.iqraa-book-card-content { padding: 18px; }
+.iqraa-book-card h2 { margin: 0 0 6px; color: var(--iqra-green-deep); font-size: 17px; line-height: 1.35; }
+.iqraa-book-card p { color: var(--iqra-muted); font-size: 12px; }
+.iqraa-price { color: var(--iqra-green-deep); font-size: 18px; font-weight: 850; }
+.iqraa-page-heading { padding-block: 52px 28px; }
+.iqraa-page-heading h1 { margin: 8px 0; color: var(--iqra-green-deep); font-size: clamp(30px, 5vw, 46px); }
+.iqraa-book-detail { display: grid; grid-template-columns: minmax(220px, .7fr) 1.3fr; gap: 42px; padding-block: 45px 80px; }
+.iqraa-book-detail-cover { min-height: 360px; overflow: hidden; border-radius: 16px; background: #f2efe4; }
+.iqraa-book-detail-cover img { width: 100%; height: 100%; object-fit: contain; }
+.iqraa-book-detail-copy h1 { margin: 8px 0 14px; color: var(--iqra-green-deep); font-size: clamp(30px, 4vw, 44px); line-height: 1.15; }
+.iqraa-book-detail-copy p { color: var(--iqra-muted); line-height: 1.9; }
+.iqraa-payment-form { display: grid; gap: 14px; padding: 22px; border: 1px solid var(--iqra-line); border-radius: 14px; background: #fff; }
+.iqraa-payment-info { padding: 14px; border-radius: 9px; background: #f5f3e9; color: var(--iqra-muted); font-size: 12px; }
+.iqraa-table { width: 100%; border-collapse: collapse; background: #fff; }
+.iqraa-table th, .iqraa-table td { padding: 12px; border-bottom: 1px solid var(--iqra-line); text-align: start; font-size: 13px; }
+@media (max-width: 760px) { .iqraa-book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .iqraa-book-detail { grid-template-columns: 1fr; gap: 22px; } .iqraa-book-detail-cover { max-height: 430px; } }
+@media (max-width: 480px) { .iqraa-book-grid { grid-template-columns: 1fr; } }
+
+
+.iqraa-admin-create, .iqraa-admin-import { display: grid; gap: 12px; padding: 22px; border: 1px solid var(--iqra-line); border-radius: 12px; background: #fff; }
+.iqraa-admin-create { max-width: 720px; margin-block: 28px; }
+.iqraa-admin-create label, .iqraa-admin-import label { display: grid; gap: 6px; color: var(--iqra-ink); font-size: 12px; font-weight: 750; }
+.iqraa-admin-create input, .iqraa-admin-create textarea, .iqraa-admin-create select, .iqraa-admin-import input { width: 100%; min-height: 40px; padding: 9px 11px; border: 1px solid #d8d8ca; border-radius: 7px; background: #fffdf7; color: var(--iqra-ink); font: inherit; }
+.iqraa-admin-payment { display: grid; grid-template-columns: 1fr minmax(260px, .9fr); gap: 18px; align-items: start; margin-block: 14px; padding: 18px; border: 1px solid var(--iqra-line); border-radius: 12px; background: #fff; }
+.iqraa-admin-payment p, .iqraa-admin-import p { color: var(--iqra-muted); font-size: 12px; }
+.iqraa-admin-review { display: grid; gap: 9px; }
+.iqraa-admin-review label { display: grid; gap: 5px; font-size: 12px; color: var(--iqra-muted); }
+.iqraa-admin-review input { min-height: 36px; padding: 8px; border: 1px solid #d8d8ca; border-radius: 6px; }
+@media (max-width: 680px) { .iqraa-admin-payment { grid-template-columns: 1fr; } }
+
+.iqraa-book-cover-placeholder { display: grid; place-content: center; width: 100%; height: 100%; min-height: 260px; color: var(--iqra-green); text-align: center; font-family: var(--font-arabic); font-size: 44px; line-height: 1.6; }

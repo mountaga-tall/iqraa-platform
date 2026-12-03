@@ -45,6 +45,7 @@ export function BookImporter({ bookId, title }: Props) {
       pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
       const pdfDocument = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
       const pageRows: { book_id: string; page_number: number; object_key: string; width: number; height: number }[] = [];
+      let coverKey = "";
 
       for (let pageNumber = 1; pageNumber <= pdfDocument.numPages; pageNumber += 1) {
         const pdfPage = await pdfDocument.getPage(pageNumber);
@@ -57,6 +58,11 @@ export function BookImporter({ bookId, title }: Props) {
         await pdfPage.render({ canvasContext: context, viewport }).promise;
         const imageBlob = await blobFromCanvas(canvas);
         const objectKey = `${bookId}/page-${String(pageNumber).padStart(4, "0")}.webp`;
+        if (pageNumber === 1) {
+          coverKey = `${bookId}/cover.webp`;
+          const coverUpload = await supabase.storage.from("book-covers").upload(coverKey, imageBlob, { contentType: "image/webp", upsert: true });
+          if (coverUpload.error) throw coverUpload.error;
+        }
         const upload = await supabase.storage.from("book-pages").upload(objectKey, imageBlob, {
           contentType: "image/webp", upsert: true
         });
@@ -76,7 +82,7 @@ export function BookImporter({ bookId, title }: Props) {
       const inserted = await supabase.from("book_pages").insert(pageRows);
       if (inserted.error) throw inserted.error;
       const updated = await supabase.from("books").update({
-        source_object_key: sourceKey, page_count: pdfDocument.numPages
+        source_object_key: sourceKey, cover_object_key: coverKey, page_count: pdfDocument.numPages
       }).eq("id", bookId);
       if (updated.error) throw updated.error;
       setStatus(`Import terminé : ${pdfDocument.numPages} pages converties et stockées en privé.`);

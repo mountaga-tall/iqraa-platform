@@ -856,3 +856,5 @@ html[lang="ar"] .hero h1 {
 
 .catalogue-cover, .book-detail-cover { position: relative; overflow: hidden; }
 .catalogue-cover img, .book-detail-cover img { object-fit: cover; }
+
+.auth-form textarea { width: 100%; min-height: 90px; padding: 10px 13px; border: 1px solid #d8d8cb; border-radius: 7px; background: #fff; color: var(--iqra-ink); font: inherit; resize: vertical; }

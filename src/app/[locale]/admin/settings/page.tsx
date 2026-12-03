@@ -3,6 +3,8 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { isLocale } from "@/i18n/config";
 import { savePaymentSettingsAction } from "../settings-actions";
 
+export const dynamic = "force-dynamic";
+
 type Props = { params: Promise<{ locale: string }>; searchParams: Promise<{ result?: string; error?: string }> };
 export default async function AdminSettingsPage({ params, searchParams }: Props) {
   const { locale: raw } = await params;

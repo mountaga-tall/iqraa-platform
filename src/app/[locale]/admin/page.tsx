@@ -28,6 +28,7 @@ export default async function AdminDashboard({ params }: Props) {
     <div className="admin-links">
       <Link className="admin-link-card" href={`/${raw}/admin/catalogue`}><strong>Catalogue et Flipbooks</strong><span>Créer, importer, convertir et publier les ouvrages →</span></Link>
       <Link className="admin-link-card" href={`/${raw}/admin/payments`}><strong>Vérification des paiements</strong><span>Valider ou rejeter les transactions manuellement →</span></Link>
+      <Link className="admin-link-card" href={`/${raw}/admin/access`}><strong>Droits de bibliothèque</strong><span>Suspendre ou rétablir un accès avec journalisation →</span></Link>
       <Link className="admin-link-card" href={`/${raw}/admin/settings`}><strong>Paramètres de paiement</strong><span>Configurer les instructions Wave et Orange Money →</span></Link>
     </div>
   </main>;

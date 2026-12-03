@@ -15,6 +15,8 @@ const statusKey: Record<string, keyof typeof labels.fr> = {
 
 type OrderRow = { id: string; order_number: number; status: string; total_amount: number; created_at: string; order_items: { book_title_snapshot: string }[] };
 
+export const dynamic = "force-dynamic";
+
 type Props = { params: Promise<{ locale: string }> };
 export default async function OrdersPage({ params }: Props) {
   const { locale: raw } = await params;

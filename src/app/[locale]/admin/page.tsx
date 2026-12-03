@@ -4,6 +4,8 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { isLocale } from "@/i18n/config";
 import { formatXof } from "@/lib/money";
 
+export const dynamic = "force-dynamic";
+
 type Props = { params: Promise<{ locale: string }> };
 export default async function AdminDashboard({ params }: Props) {
   const { locale: raw } = await params;

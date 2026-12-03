@@ -21,7 +21,7 @@ type FlipbookReaderProps = {
 
 export function FlipbookReader({
   pages, title, readerLabel, previousLabel, nextLabel, pageLabel,
-  fullscreenLabel, closeFullscreenLabel, onPageChange, watermark
+  fullscreenLabel, closeFullscreenLabel, onPageChange, watermark, initialPage = 1
 }: FlipbookReaderProps) {
   const [page, setPage] = useState(() => Math.max(0, Math.min(pages.length - 1, initialPage - 1)));
   const [zoom, setZoom] = useState(false);
@@ -50,9 +50,17 @@ export function FlipbookReader({
   }, []);
 
   useEffect(() => {
+    const media = window.matchMedia("(max-width: 700px)");
+    const update = () => setIsMobile(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "ArrowRight") goTo(page + 1);
-      if (event.key === "ArrowLeft") goTo(page - 1);
+      if (event.key === "ArrowRight") goTo(page + step);
+      if (event.key === "ArrowLeft") goTo(page - step);
       if (event.key === "Escape") setZoom(false);
     };
     const onFullscreen = () => setFullscreen(Boolean(document.fullscreenElement));
@@ -108,7 +116,7 @@ export function FlipbookReader({
         </div>
       </div>
       <div className="flipbook-controls">
-        <button type="button" className="flipbook-nav" onClick={() => goTo(page - 1)} disabled={page === 0} aria-label={previousLabel}>← <span>{previousLabel}</span></button>
+        <button type="button" className="flipbook-nav" onClick={() => goTo(page - step)} disabled={page === 0} aria-label={previousLabel}>← <span>{previousLabel}</span></button>
         <span className="flipbook-counter" aria-live="polite">{pageLabel} {page + 1}{facing ? `–${page + 2}` : ""} / {total}</span>
         <button type="button" className="flipbook-nav" onClick={() => goTo(page + step)} disabled={page >= total - 1} aria-label={nextLabel}><span>{nextLabel}</span> →</button>
       </div>

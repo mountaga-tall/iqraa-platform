@@ -665,3 +665,37 @@ html[lang="ar"] .hero h1 {
   .iqraa-reader-controls { gap: 6px; }
   .iqraa-reader-controls button { min-height: 34px; padding-inline: 9px; }
 }
+
+
+/* Authentication and commerce */
+.iqraa-auth-shell { width: min(100% - 36px, 520px); min-height: 100vh; margin-inline: auto; display: flex; flex-direction: column; justify-content: center; padding-block: 42px; }
+.iqraa-auth-shell > .text-link { color: var(--iqra-green); margin-bottom: 20px; }
+.iqraa-auth-shell > p { color: var(--iqra-muted); text-align: center; font-size: 13px; }
+.iqraa-auth-shell > p a { color: var(--iqra-green); font-weight: 800; text-decoration: underline; }
+.iqraa-auth-form { display: grid; gap: 16px; padding: clamp(24px, 5vw, 42px); border: 1px solid var(--iqra-line); border-radius: 18px; background: #fff; box-shadow: var(--iqra-shadow); }
+.iqraa-auth-form h1 { margin: 0 0 8px; color: var(--iqra-green-deep); font-size: clamp(25px, 5vw, 34px); line-height: 1.2; }
+.iqraa-auth-form label, .iqraa-payment-form label { display: grid; gap: 6px; color: var(--iqra-ink); font-size: 13px; font-weight: 700; }
+.iqraa-auth-form input, .iqraa-payment-form input, .iqraa-payment-form select { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid #d8d8ca; border-radius: 8px; background: #fffdf7; color: var(--iqra-ink); font: inherit; }
+.iqraa-form-error { color: #a33b2d; font-size: 12px; }
+.iqraa-form-success { color: var(--iqra-green); font-size: 12px; }
+.iqraa-book-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.iqraa-book-card { overflow: hidden; border: 1px solid var(--iqra-line); border-radius: 14px; background: #fff; box-shadow: 0 8px 26px rgb(36 39 31 / 4%); }
+.iqraa-book-cover { display: grid; place-items: center; aspect-ratio: 3 / 4; background: linear-gradient(145deg, #e9e4d1, #f9f7ef); color: var(--iqra-green); }
+.iqraa-book-cover img { width: 100%; height: 100%; object-fit: contain; }
+.iqraa-book-card-content { padding: 18px; }
+.iqraa-book-card h2 { margin: 0 0 6px; color: var(--iqra-green-deep); font-size: 17px; line-height: 1.35; }
+.iqraa-book-card p { color: var(--iqra-muted); font-size: 12px; }
+.iqraa-price { color: var(--iqra-green-deep); font-size: 18px; font-weight: 850; }
+.iqraa-page-heading { padding-block: 52px 28px; }
+.iqraa-page-heading h1 { margin: 8px 0; color: var(--iqra-green-deep); font-size: clamp(30px, 5vw, 46px); }
+.iqraa-book-detail { display: grid; grid-template-columns: minmax(220px, .7fr) 1.3fr; gap: 42px; padding-block: 45px 80px; }
+.iqraa-book-detail-cover { min-height: 360px; overflow: hidden; border-radius: 16px; background: #f2efe4; }
+.iqraa-book-detail-cover img { width: 100%; height: 100%; object-fit: contain; }
+.iqraa-book-detail-copy h1 { margin: 8px 0 14px; color: var(--iqra-green-deep); font-size: clamp(30px, 4vw, 44px); line-height: 1.15; }
+.iqraa-book-detail-copy p { color: var(--iqra-muted); line-height: 1.9; }
+.iqraa-payment-form { display: grid; gap: 14px; padding: 22px; border: 1px solid var(--iqra-line); border-radius: 14px; background: #fff; }
+.iqraa-payment-info { padding: 14px; border-radius: 9px; background: #f5f3e9; color: var(--iqra-muted); font-size: 12px; }
+.iqraa-table { width: 100%; border-collapse: collapse; background: #fff; }
+.iqraa-table th, .iqraa-table td { padding: 12px; border-bottom: 1px solid var(--iqra-line); text-align: start; font-size: 13px; }
+@media (max-width: 760px) { .iqraa-book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .iqraa-book-detail { grid-template-columns: 1fr; gap: 22px; } .iqraa-book-detail-cover { max-height: 430px; } }
+@media (max-width: 480px) { .iqraa-book-grid { grid-template-columns: 1fr; } }

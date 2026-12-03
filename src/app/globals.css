@@ -761,3 +761,24 @@ html[lang="ar"] .hero h1 {
 .library-book p { color: var(--iqra-muted); font-size: 12px; }
 .library-book small { margin-top: auto; color: var(--iqra-muted); font-size: 11px; }
 .library-book .button { margin-top: 15px; }
+
+.checkout-page, .admin-page { min-height: 75vh; padding-block: 42px 80px; }
+.checkout-page h1, .admin-page h1 { margin: 12px 0 8px; color: var(--iqra-green-deep); font-size: clamp(30px, 5vw, 42px); }
+.checkout-page > p, .admin-page > p { max-width: 720px; color: var(--iqra-muted); }
+.checkout-card { width: min(100%, 720px); margin-top: 24px; padding: clamp(22px, 4vw, 36px); border: 1px solid var(--iqra-line); border-radius: 14px; background: #fff; box-shadow: var(--iqra-shadow); }
+.checkout-card h2 { color: var(--iqra-green); font-size: 28px; }
+.payment-instructions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-block: 22px; }
+.payment-instructions article { padding: 16px; border: 1px solid var(--iqra-line); border-radius: 9px; background: #fbfaf5; }
+.payment-instructions h3 { margin: 0 0 6px; color: var(--iqra-green-deep); font-size: 14px; }
+.payment-instructions p { margin: 0; color: var(--iqra-muted); font-size: 12px; white-space: pre-wrap; }
+.auth-form select { width: 100%; min-height: 46px; padding: 10px 13px; border: 1px solid #d8d8cb; border-radius: 7px; background: #fff; color: var(--iqra-ink); font: inherit; }
+.form-help { margin: 0; color: var(--iqra-muted); font-size: 11px; }
+.admin-list { display: grid; gap: 16px; margin-top: 28px; }
+.admin-payment { display: grid; grid-template-columns: 1fr minmax(280px, .9fr); gap: 24px; padding: 22px; border: 1px solid var(--iqra-line); border-radius: 12px; background: #fff; }
+.admin-payment p { margin: 5px 0; color: var(--iqra-muted); font-size: 12px; }
+.admin-review { display: grid; gap: 12px; }
+.admin-review label { display: grid; gap: 6px; font-size: 12px; font-weight: 700; }
+.admin-review input { min-height: 38px; padding: 8px 10px; border: 1px solid var(--iqra-line); border-radius: 6px; }
+.admin-review > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.admin-review .button { min-height: 40px; padding-inline: 13px; border: 0; cursor: pointer; }
+@media (max-width: 680px) { .payment-instructions, .admin-payment { grid-template-columns: 1fr; } }

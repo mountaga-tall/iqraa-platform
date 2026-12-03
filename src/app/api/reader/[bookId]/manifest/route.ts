@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireReaderAccess } from "@/lib/reader-access";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import type { Locale } from "@/i18n/config";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -13,7 +14,7 @@ export async function GET(request: NextRequest, { params }: Context) {
   if (!access) return NextResponse.json({ error: "not_found" }, { status: 404, headers: { "Cache-Control": "private, no-store" } });
 
   const locale = request.nextUrl.searchParams.get("locale") ?? "fr";
-  const safeLocale = ["fr", "ar", "en"].includes(locale) ? locale : "fr";
+  const safeLocale: Locale = ["fr", "ar", "en"].includes(locale) ? locale as Locale : "fr";
   const admin = createSupabaseAdminClient();
   const [{ data: translation }, { data: progress }] = await Promise.all([
     admin.from("book_translations").select("title").eq("book_id", bookId).eq("locale", safeLocale).maybeSingle(),

@@ -27,6 +27,13 @@ CREATE TRIGGER on_auth_user_created_iqraa
 AFTER INSERT ON auth.users
 FOR EACH ROW EXECUTE FUNCTION public.handle_new_auth_user();
 
+-- Backfill accounts created in Supabase Auth before this migration.
+INSERT INTO public.users (id, email, display_name)
+SELECT id, email, COALESCE(raw_user_meta_data->>'display_name', raw_user_meta_data->>'full_name')
+FROM auth.users
+WHERE email IS NOT NULL
+ON CONFLICT (id) DO NOTHING;
+
 CREATE OR REPLACE FUNCTION public.is_iqraa_admin()
 RETURNS boolean
 LANGUAGE sql

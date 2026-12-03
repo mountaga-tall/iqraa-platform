@@ -19,6 +19,8 @@ type LibraryEntitlement = {
     book_pages: { count: number }[];
   } | null;
 };
+export const dynamic = "force-dynamic";
+
 type Props = { params: Promise<{ locale: string }> };
 
 export default async function LibraryPage({ params }: Props) {

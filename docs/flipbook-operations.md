@@ -4,7 +4,7 @@
 
 Le lecteur reçoit uniquement les images des pages dérivées, jamais le PDF maître. Les couvertures dérivées sont dans le bucket public `book-covers`; les images des pages sont conservées dans le bucket Supabase privé `book-pages`; le PDF source est stocké dans `book-sources`, également privé. La route `GET /api/library/:bookId/pages` exige une session active et un droit de bibliothèque non suspendu avant de produire des URL signées de courte durée.
 
-Le composant `FlipbookReader` fournit la navigation, le mode double page sur écran large, la navigation tactile, les raccourcis clavier, le zoom, le plein écran et un filigrane facultatif. Le navigateur ne reçoit pas de lien de téléchargement vers le PDF source. Les captures d'écran et photographies restent techniquement possibles : aucune protection web ne peut les empêcher totalement.
+Le composant `FlipbookReader` fournit la navigation, le mode double page sur écran large, la navigation tactile, les raccourcis clavier, le sommaire extrait des signets PDF, le zoom, le plein écran, la progression et un filigrane nominatif discret. Le navigateur ne reçoit pas de lien de téléchargement vers le PDF source. Les captures d'écran et photographies restent techniquement possibles : aucune protection web ne peut les empêcher totalement.
 
 ## Préparation des fichiers
 

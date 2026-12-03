@@ -11,6 +11,8 @@ const labels = {
   ar: { title: "إتمام الشراء", intro: "أرسل المبلغ إلى حساب التاجر ثم أدخل مرجع المعاملة.", wave: "تعليمات Wave", orange: "تعليمات Orange Money", method: "طريقة الدفع", reference: "مرجع المعاملة", phone: "رقم الهاتف (اختياري)", submit: "إرسال للتحقق", submitted: "تم استلام المرجع. سيتم تفعيل الوصول بعد التحقق اليدوي.", back: "مكتبتي", waiting: "بانتظار المراجعة", paid: "تم تأكيد الدفع. الكتاب متاح في مكتبتك.", unavailable: "لا يمكن دفع هذه الطلبية بعد الآن.", error: "تعذر إرسال المرجع. تحقق من البيانات وحاول مجدداً.", help: "لا تشارك أبداً رمز PIN أو OTP." }
 } as const;
 
+export const dynamic = "force-dynamic";
+
 type Props = { params: Promise<{ locale: string; orderId: string }>; searchParams: Promise<{ submitted?: string; error?: string }> };
 export default async function CheckoutPage({ params, searchParams }: Props) {
   const { locale: raw, orderId } = await params;

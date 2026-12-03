@@ -23,7 +23,7 @@ export default async function AdminDashboard({ params }: Props) {
         <article><small>Ouvrages publiés</small><strong>{stats.published_book_count}</strong></article>
         <article><small>Commandes</small><strong>{stats.order_count}</strong></article>
         <article><small>Paiements à vérifier</small><strong>{stats.pending_payment_count}</strong></article>
-        <article><small>Chiffre d'affaires validé</small><strong>{formatXof(Number(stats.approved_revenue_xof), raw)}</strong></article>
+        <article><small>Chiffre d’affaires validé</small><strong>{formatXof(Number(stats.approved_revenue_xof), raw)}</strong></article>
       </div>}
     <div className="admin-links">
       <Link className="admin-link-card" href={`/${raw}/admin/catalogue`}><strong>Catalogue et Flipbooks</strong><span>Créer, importer, convertir et publier les ouvrages →</span></Link>

@@ -4,6 +4,8 @@ import { isLocale } from "@/i18n/config";
 import { BookImporter } from "@/components/admin/book-importer";
 import { createBookAction, publishBookAction } from "../catalogue-actions";
 
+type AdminBook = { id: string; slug: string; status: string; price_xof: number; book_translations: { locale: string; title: string }[] | null; book_pages: { id: string }[] | null };
+
 type Props = { params: Promise<{ locale: string }>; searchParams: Promise<{ error?: string; created?: string; result?: string }> };
 export default async function AdminCataloguePage({ params, searchParams }: Props) {
   const { locale: raw } = await params;
@@ -41,7 +43,7 @@ export default async function AdminCataloguePage({ params, searchParams }: Props
     </section>
     <section className="admin-books">
       <h2>Ouvrages enregistrés</h2>
-      {!books?.length ? <p>Aucun ouvrage.</p> : books.map((book: any) => {
+      {!books?.length ? <p>Aucun ouvrage.</p> : (books as AdminBook[]).map((book) => {
         const translations = (book.book_translations as { locale: string; title: string }[] | null) ?? [];
         const pages = ((book.book_pages as { id: string }[] | null) ?? []).length;
         const title = translations.find((item) => item.locale === raw)?.title ?? translations[0]?.title ?? book.slug;

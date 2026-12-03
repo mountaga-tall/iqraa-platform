@@ -9,7 +9,8 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { formatXof } from "@/lib/money";
 
 type HomePageProps = { params: Promise<{ locale: string }> };
-type CatalogueBook = { id: string; slug: string; author_name: string; price_xof: number; cover_url: string | null; book_translations: { title: string; description: string | null }[] };
+type CatalogueBookRow = { id: string; slug: string; author_name: string; price_xof: number; cover_object_key: string | null; book_translations: { title: string; description: string | null; locale: string }[] };
+type CatalogueBook = Omit<CatalogueBookRow, "cover_object_key"> & { cover_url: string | null };
 
 export default async function HomePage({ params }: HomePageProps) {
   const { locale: rawLocale } = await params;
@@ -25,7 +26,7 @@ export default async function HomePage({ params }: HomePageProps) {
       .eq("book_translations.locale", locale)
       .order("published_at", { ascending: false })
       .limit(30);
-    books = (data ?? []).map((book: any) => ({
+    books = ((data ?? []) as unknown as CatalogueBookRow[]).map((book) => ({
       ...book,
       cover_url: book.cover_object_key ? supabase.storage.from("book-covers").getPublicUrl(book.cover_object_key).data.publicUrl : null
     })) as CatalogueBook[];

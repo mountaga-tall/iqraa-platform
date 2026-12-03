@@ -117,7 +117,7 @@ export function FlipbookReader({
       </div>
       <div className="flipbook-controls">
         <button type="button" className="flipbook-nav" onClick={() => goTo(page - step)} disabled={page === 0} aria-label={previousLabel}>← <span>{previousLabel}</span></button>
-        <span className="flipbook-counter" aria-live="polite">{pageLabel} {page + 1}{facing ? `–${page + 2}` : ""} / {total}</span>
+        <span className="flipbook-counter" aria-live="polite">{pageLabel} {page + 1}{!isMobile && facing ? `–${page + 2}` : ""} / {total}</span>
         <button type="button" className="flipbook-nav" onClick={() => goTo(page + step)} disabled={page >= total - 1} aria-label={nextLabel}><span>{nextLabel}</span> →</button>
       </div>
     </section>

@@ -17,7 +17,7 @@ IQRAA est une bibliothèque numérique islamique trilingue. Chaque ouvrage est v
 - Catalogue public avec recherche, catégories, filtres et fiches trilingues.
 - Commande individuelle calculée côté serveur en XOF.
 - Déclaration d'une référence Wave ou Orange Money ; aucune capture ne valide un paiement automatiquement.
-- Espace client : profil, bibliothèque, historique des commandes, notifications de paiement et reprise de lecture.
+- Espace client : profil, bibliothèque, historique des commandes, notifications de paiement, assistance et reprise de lecture.
 - Administration protégée : statistiques, catalogue, import PDF, contrôle des paiements et instructions marchandes.
 - Conversion du PDF source en pages WebP, stockées dans un bucket privé.
 - Lecteur Flipbook adaptatif : double page sur grand écran, page simple sur mobile, navigation clavier/tactile, zoom, plein écran et progression.
@@ -36,7 +36,7 @@ Le lecteur ne reçoit jamais le PDF maître. Les pages converties sont néanmoin
 ## Configuration Supabase
 
 1. Créer un projet Supabase.
-2. Exécuter dans l'ordre les migrations `database/migrations/0001` à `0016` dans l'éditeur SQL.
+2. Exécuter dans l'ordre les migrations `database/migrations/0001` à `0017` dans l'éditeur SQL.
 3. Configurer `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_ANON_KEY` dans l'environnement local et sur l'hébergeur.
 4. Activer la confirmation d'adresse e-mail et configurer les URL de redirection de l'application.
 5. Créer un premier compte via `/fr/register`.

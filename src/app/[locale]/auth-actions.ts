@@ -29,8 +29,12 @@ export async function signUpAction(formData: FormData) {
     redirect(`/${locale}/register?error=invalid`);
   }
   const supabase = await createSupabaseServerClient();
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL?.replace(/\\/$/, "");
   const { error } = await supabase.auth.signUp({
-    email, password, options: { data: { display_name: name } }
+    email, password, options: {
+      data: { display_name: name },
+      ...(appUrl ? { emailRedirectTo: `${appUrl}/${locale}/auth/callback?next=/${locale}/library` } : {})
+    }
   });
   if (error) redirect(`/${locale}/register?error=signup`);
   redirect(`/${locale}/login?registered=1`);
@@ -42,7 +46,7 @@ export async function requestPasswordResetAction(formData: FormData) {
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) redirect(`/${locale}/forgot-password?error=invalid`);
   const supabase = await createSupabaseServerClient();
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL;
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL?.replace(/\\/$/, "");
   if (!appUrl) redirect(`/${locale}/forgot-password?error=config`);
   const { error } = await supabase.auth.resetPasswordForEmail(email, {
     redirectTo: `${appUrl}/${locale}/auth/callback?next=/${locale}/reset-password`

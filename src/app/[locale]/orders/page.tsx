@@ -25,8 +25,8 @@ export default async function OrdersPage({ params }: Props) {
   const supabase = await createSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect(`/${raw}/login?next=/${raw}/orders`);
-  const { data: profile } = await supabase.from("users").select("id").eq("auth_user_id", user.id).maybeSingle();
-  if (!profile) redirect(`/${raw}/login`);
+  const { data: profile } = await supabase.from("users").select("id, disabled_at").eq("auth_user_id", user.id).maybeSingle();
+  if (!profile || profile.disabled_at) redirect(`/${raw}/login`);
   const { data: orders } = await supabase.from("orders")
     .select("id, order_number, status, total_amount, created_at, order_items(book_title_snapshot), payment_submissions(status)")
     .eq("user_id", profile.id).order("created_at", { ascending: false });

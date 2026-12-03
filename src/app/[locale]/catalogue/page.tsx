@@ -19,7 +19,7 @@ export default async function CataloguePage({ params }: Props) {
 
   try {
     const admin = createSupabaseAdminClient();
-    const { data } = await admin.from("books").select("id,slug,price_xof,author_name,page_count").eq("status", "PUBLISHED").order("published_at", { ascending: false });
+    const { data } = await admin.from("books").select("id,slug,price_xof,author_name,page_count,cover_object_key").eq("status", "PUBLISHED").order("published_at", { ascending: false });
     for (const book of data ?? []) {
       const { data: translation } = await admin.from("book_translations").select("title,description").eq("book_id", book.id).eq("locale", rawLocale).maybeSingle();
       const { data: fallback } = translation ? { data: null } : await admin.from("book_translations").select("title,description").eq("book_id", book.id).eq("locale", "fr").maybeSingle();
@@ -38,7 +38,7 @@ export default async function CataloguePage({ params }: Props) {
         {books.length ? <section className="iqraa-book-grid" aria-label={t.nav.catalogue}>
           {books.map((book) => <article className="iqraa-book-card" key={book.id}>
             <Link href={`/${rawLocale}/book/${book.slug}`} className="iqraa-book-cover">
-              <Image src={`/api/catalogue/${book.id}/cover`} alt="" width={360} height={480} unoptimized />
+              {book.cover_object_key ? <Image src={`/api/catalogue/${book.id}/cover`} alt="" width={360} height={480} unoptimized /> : <span aria-hidden="true">اقرأ<br />IQRAA</span>}
             </Link>
             <div className="iqraa-book-card-content"><h2><Link href={`/${rawLocale}/book/${book.slug}`}>{book.title}</Link></h2><p>{book.author_name}</p><span className="iqraa-price">{money.format(book.price_xof)} FCFA</span></div>
           </article>)}

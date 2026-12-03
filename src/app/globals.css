@@ -699,3 +699,15 @@ html[lang="ar"] .hero h1 {
 .iqraa-table th, .iqraa-table td { padding: 12px; border-bottom: 1px solid var(--iqra-line); text-align: start; font-size: 13px; }
 @media (max-width: 760px) { .iqraa-book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .iqraa-book-detail { grid-template-columns: 1fr; gap: 22px; } .iqraa-book-detail-cover { max-height: 430px; } }
 @media (max-width: 480px) { .iqraa-book-grid { grid-template-columns: 1fr; } }
+
+
+.iqraa-admin-create, .iqraa-admin-import { display: grid; gap: 12px; padding: 22px; border: 1px solid var(--iqra-line); border-radius: 12px; background: #fff; }
+.iqraa-admin-create { max-width: 720px; margin-block: 28px; }
+.iqraa-admin-create label, .iqraa-admin-import label { display: grid; gap: 6px; color: var(--iqra-ink); font-size: 12px; font-weight: 750; }
+.iqraa-admin-create input, .iqraa-admin-create textarea, .iqraa-admin-create select, .iqraa-admin-import input { width: 100%; min-height: 40px; padding: 9px 11px; border: 1px solid #d8d8ca; border-radius: 7px; background: #fffdf7; color: var(--iqra-ink); font: inherit; }
+.iqraa-admin-payment { display: grid; grid-template-columns: 1fr minmax(260px, .9fr); gap: 18px; align-items: start; margin-block: 14px; padding: 18px; border: 1px solid var(--iqra-line); border-radius: 12px; background: #fff; }
+.iqraa-admin-payment p, .iqraa-admin-import p { color: var(--iqra-muted); font-size: 12px; }
+.iqraa-admin-review { display: grid; gap: 9px; }
+.iqraa-admin-review label { display: grid; gap: 5px; font-size: 12px; color: var(--iqra-muted); }
+.iqraa-admin-review input { min-height: 36px; padding: 8px; border: 1px solid #d8d8ca; border-radius: 6px; }
+@media (max-width: 680px) { .iqraa-admin-payment { grid-template-columns: 1fr; } }

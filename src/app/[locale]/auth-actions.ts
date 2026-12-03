@@ -24,6 +24,14 @@ export async function signInAction(formData: FormData) {
   const supabase = await createSupabaseServerClient();
   const { error } = await supabase.auth.signInWithPassword({ email, password });
   if (error) redirect(`/${locale}/login?error=credentials`);
+  const { data: { user } } = await supabase.auth.getUser();
+  if (user) {
+    const { data: profile } = await supabase.from("users").select("disabled_at").eq("auth_user_id", user.id).maybeSingle();
+    if (!profile || profile.disabled_at) {
+      await supabase.auth.signOut();
+      redirect(`/${locale}/login?error=credentials`);
+    }
+  }
   redirect(next.startsWith(`/${locale}/`) ? next : `/${locale}/library`);
 }
 

@@ -5,7 +5,7 @@ import { signOutAction } from "../auth-actions";
 import { isLocale } from "@/i18n/config";
 
 const labels = {
-  fr: { title: "Ma bibliothèque", intro: "Retrouvez ici les ouvrages dont le paiement a été validé.", empty: "Votre bibliothèque est encore vide.", open: "Lire en ligne", back: "Accueil", suspended: "Accès suspendu" },
+  fr: { title: "Ma bibliothèque", intro: "Retrouvez ici les ouvrages dont le paiement a été validé.", empty: "Votre bibliothèque est encore vide.", open: "Lire en ligne", back: "Accueil", orders: "Mes commandes", signout: "Déconnexion", suspended: "Accès suspendu" },
   en: { title: "My library", intro: "Find the books whose payment has been approved.", empty: "Your library is empty for now.", open: "Read online", back: "Home", orders: "My orders", signout: "Sign out", suspended: "Access suspended" },
   ar: { title: "مكتبتي", intro: "ستجد هنا الكتب التي تم تأكيد دفعها.", empty: "مكتبتك فارغة حالياً.", open: "اقرأ عبر الإنترنت", back: "الرئيسية", orders: "طلباتي", signout: "تسجيل الخروج", suspended: "تم تعليق الوصول" }
 } as const;

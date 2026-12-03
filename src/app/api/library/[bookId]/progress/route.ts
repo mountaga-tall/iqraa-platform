@@ -20,6 +20,8 @@ export async function POST(request: Request, { params }: Context) {
     const { data: entitlement } = await supabase.from("library_entitlements")
       .select("id, suspended_at").eq("user_id", profile.id).eq("book_id", bookId).maybeSingle();
     if (!entitlement || entitlement.suspended_at) return NextResponse.json({ error: "Book access denied." }, { status: 403 });
+    const { data: pageExists } = await supabase.from("book_pages").select("id").eq("book_id", bookId).eq("page_number", pageNumber).maybeSingle();
+    if (!pageExists) return NextResponse.json({ error: "Page not found." }, { status: 404 });
     const { error } = await supabase.from("reading_progress").upsert({
       user_id: profile.id, book_id: bookId, last_page: pageNumber, updated_at: new Date().toISOString()
     }, { onConflict: "user_id,book_id" });

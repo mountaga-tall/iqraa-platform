@@ -31,7 +31,8 @@ export async function submitPaymentAction(formData: FormData) {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect(`/${locale}/login`);
   const { error } = await supabase.rpc("iqraa_submit_payment", {
-    p_order_id: orderId, p_method: method, p_reference: reference, p_phone: phone || null
+    p_order_id: orderId, p_method: method, p_reference: reference, p_phone: phone || null,
+    p_proof_key: String(formData.get("proofKey") ?? "") || null
   });
   if (error) redirect(`/${locale}/checkout/${orderId}?error=submit`);
   redirect(`/${locale}/checkout/${orderId}?submitted=1`);

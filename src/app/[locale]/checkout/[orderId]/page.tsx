@@ -1,14 +1,15 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { submitPaymentAction } from "../../commerce-actions";
+import { PaymentSubmissionForm } from "@/components/checkout/payment-submission-form";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { formatXof } from "@/lib/money";
 import { isLocale } from "@/i18n/config";
 
 const labels = {
-  fr: { title: "Finaliser votre achat", intro: "Effectuez le paiement sur le compte marchand indiqué, puis transmettez la référence de transaction.", wave: "Instructions Wave", orange: "Instructions Orange Money", method: "Mode de paiement", reference: "Référence de transaction", phone: "Téléphone utilisé (facultatif)", submit: "Envoyer pour vérification", submitted: "Référence reçue. Votre accès sera activé après vérification manuelle.", back: "Ma bibliothèque", waiting: "En attente de vérification", paid: "Paiement confirmé. Votre ouvrage est disponible dans votre bibliothèque.", unavailable: "Cette commande ne peut plus recevoir de paiement.", error: "La référence n’a pas pu être enregistrée. Vérifiez les informations et réessayez.", help: "Ne communiquez jamais votre code PIN ou OTP." },
-  en: { title: "Complete your purchase", intro: "Pay using the merchant instructions, then submit your transaction reference.", wave: "Wave instructions", orange: "Orange Money instructions", method: "Payment method", reference: "Transaction reference", phone: "Phone used (optional)", submit: "Submit for review", submitted: "Reference received. Access is granted after manual verification.", back: "My library", waiting: "Awaiting review", paid: "Payment confirmed. Your book is available in your library.", unavailable: "This order can no longer accept payment.", error: "The reference could not be submitted. Check the details and try again.", help: "Never share your PIN or OTP." },
-  ar: { title: "إتمام الشراء", intro: "أرسل المبلغ إلى حساب التاجر ثم أدخل مرجع المعاملة.", wave: "تعليمات Wave", orange: "تعليمات Orange Money", method: "طريقة الدفع", reference: "مرجع المعاملة", phone: "رقم الهاتف (اختياري)", submit: "إرسال للتحقق", submitted: "تم استلام المرجع. سيتم تفعيل الوصول بعد التحقق اليدوي.", back: "مكتبتي", waiting: "بانتظار المراجعة", paid: "تم تأكيد الدفع. الكتاب متاح في مكتبتك.", unavailable: "لا يمكن دفع هذه الطلبية بعد الآن.", error: "تعذر إرسال المرجع. تحقق من البيانات وحاول مجدداً.", help: "لا تشارك أبداً رمز PIN أو OTP." }
+  fr: { title: "Finaliser votre achat", intro: "Effectuez le paiement sur le compte marchand indiqué, puis transmettez la référence de transaction.", wave: "Instructions Wave", orange: "Instructions Orange Money", method: "Mode de paiement", reference: "Référence de transaction", phone: "Téléphone utilisé (facultatif)", submit: "Envoyer pour vérification", submitted: "Référence reçue. Votre accès sera activé après vérification manuelle.", back: "Ma bibliothèque", waiting: "En attente de vérification", paid: "Paiement confirmé. Votre ouvrage est disponible dans votre bibliothèque.", unavailable: "Cette commande ne peut plus recevoir de paiement.", error: "La référence n’a pas pu être enregistrée. Vérifiez les informations et réessayez.", help: "Ne communiquez jamais votre code PIN ou OTP. Preuve facultative : image ou PDF de 5 Mo maximum.", proof: "Preuve de paiement (facultatif)" },
+  en: { title: "Complete your purchase", intro: "Pay using the merchant instructions, then submit your transaction reference.", wave: "Wave instructions", orange: "Orange Money instructions", method: "Payment method", reference: "Transaction reference", phone: "Phone used (optional)", submit: "Submit for review", submitted: "Reference received. Access is granted after manual verification.", back: "My library", waiting: "Awaiting review", paid: "Payment confirmed. Your book is available in your library.", unavailable: "This order can no longer accept payment.", error: "The reference could not be submitted. Check the details and try again.", help: "Never share your PIN or OTP. Optional proof: image or PDF up to 5 MB.", proof: "Payment proof (optional)" },
+  ar: { title: "إتمام الشراء", intro: "أرسل المبلغ إلى حساب التاجر ثم أدخل مرجع المعاملة.", wave: "تعليمات Wave", orange: "تعليمات Orange Money", method: "طريقة الدفع", reference: "مرجع المعاملة", phone: "رقم الهاتف (اختياري)", submit: "إرسال للتحقق", submitted: "تم استلام المرجع. سيتم تفعيل الوصول بعد التحقق اليدوي.", back: "مكتبتي", waiting: "بانتظار المراجعة", paid: "تم تأكيد الدفع. الكتاب متاح في مكتبتك.", unavailable: "لا يمكن دفع هذه الطلبية بعد الآن.", error: "تعذر إرسال المرجع. تحقق من البيانات وحاول مجدداً.", help: "لا تشارك أبداً رمز PIN أو OTP. إثبات اختياري: صورة أو PDF بحد أقصى 5 ميغابايت.", proof: "إثبات الدفع (اختياري)" }
 } as const;
 
 export const dynamic = "force-dynamic";
@@ -46,14 +47,12 @@ export default async function CheckoutPage({ params, searchParams }: Props) {
           <article><h3>{t.wave}</h3><p>{settings?.wave_instructions || "Les instructions Wave seront configurées par l'administration."}</p></article>
           <article><h3>{t.orange}</h3><p>{settings?.orange_money_instructions || "Les instructions Orange Money seront configurées par l'administration."}</p></article>
         </div>
-        <form action={submitPaymentAction} className="auth-form">
-          <input type="hidden" name="locale" value={raw} /><input type="hidden" name="orderId" value={orderId} />
-          <label>{t.method}<select name="method" required defaultValue="WAVE"><option value="WAVE">Wave</option><option value="ORANGE_MONEY">Orange Money</option></select></label>
-          <label>{t.reference}<input name="reference" required minLength={4} maxLength={180} /></label>
-          <label>{t.phone}<input name="phone" type="tel" maxLength={32} /></label>
-          <p className="form-help">{t.help}</p>
-          <button className="button button-gold" type="submit">{t.submit}</button>
-        </form>
+        <PaymentSubmissionForm
+          locale={raw}
+          orderId={orderId}
+          action={submitPaymentAction}
+          labels={{ method: t.method, reference: t.reference, phone: t.phone, proof: t.proof, submit: t.submit, help: t.help }}
+        />
       </>}
     </section>
   </main>;

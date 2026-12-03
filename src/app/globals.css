@@ -853,3 +853,6 @@ html[lang="ar"] .hero h1 {
 
 .library-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-block: 18px; }
 .library-actions form { margin: 0; }
+
+.catalogue-cover, .book-detail-cover { position: relative; overflow: hidden; }
+.catalogue-cover img, .book-detail-cover img { object-fit: cover; }

@@ -42,7 +42,8 @@ export function BookImporter({ bookId, title }: Props) {
       if (sourceUpload.error) throw sourceUpload.error;
 
       const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
-      const pdfDocument = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()), disableWorker: true }).promise;
+      pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
+      const pdfDocument = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
       const pageRows: { book_id: string; page_number: number; object_key: string; width: number; height: number }[] = [];
 
       for (let pageNumber = 1; pageNumber <= pdfDocument.numPages; pageNumber += 1) {

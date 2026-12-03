@@ -36,7 +36,7 @@ Le lecteur ne reçoit jamais le PDF maître. Les pages converties sont néanmoin
 ## Configuration Supabase
 
 1. Créer un projet Supabase.
-2. Exécuter dans l'ordre les migrations `database/migrations/0001` à `0008` dans l'éditeur SQL.
+2. Exécuter dans l'ordre les migrations `database/migrations/0001` à `0009` dans l'éditeur SQL.
 3. Configurer `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_ANON_KEY` dans l'environnement local et sur l'hébergeur.
 4. Activer la confirmation d'adresse e-mail et configurer les URL de redirection de l'application.
 5. Créer un premier compte via `/fr/register`.

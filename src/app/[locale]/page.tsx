@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/site-footer";
@@ -8,7 +9,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { formatXof } from "@/lib/money";
 
 type HomePageProps = { params: Promise<{ locale: string }> };
-type CatalogueBook = { id: string; slug: string; author_name: string; price_xof: number; book_translations: { title: string; description: string | null }[] };
+type CatalogueBook = { id: string; slug: string; author_name: string; price_xof: number; cover_url: string | null; book_translations: { title: string; description: string | null }[] };
 
 export default async function HomePage({ params }: HomePageProps) {
   const { locale: rawLocale } = await params;
@@ -19,12 +20,15 @@ export default async function HomePage({ params }: HomePageProps) {
   try {
     const supabase = await createSupabaseServerClient();
     const { data } = await supabase.from("books")
-      .select("id, slug, author_name, price_xof, book_translations!inner(title, description, locale)")
+      .select("id, slug, author_name, price_xof, cover_object_key, book_translations!inner(title, description, locale)")
       .eq("status", "PUBLISHED")
       .eq("book_translations.locale", locale)
       .order("published_at", { ascending: false })
       .limit(30);
-    books = (data ?? []) as unknown as CatalogueBook[];
+    books = (data ?? []).map((book: any) => ({
+      ...book,
+      cover_url: book.cover_object_key ? supabase.storage.from("book-covers").getPublicUrl(book.cover_object_key).data.publicUrl : null
+    })) as CatalogueBook[];
   } catch {
     books = [];
   }
@@ -65,7 +69,7 @@ export default async function HomePage({ params }: HomePageProps) {
                 {books.map((book) => {
                   const translation = book.book_translations[0];
                   return <article className="catalogue-book" key={book.id}>
-                    <div className="catalogue-cover" aria-hidden="true"><span>اقرأ</span><small>IQRAA</small></div>
+                    <div className="catalogue-cover" aria-hidden="true">{book.cover_url ? <Image src={book.cover_url} alt="" fill sizes="(max-width: 700px) 80vw, 280px" unoptimized /> : <><span>اقرأ</span><small>IQRAA</small></>}</div>
                     <div className="catalogue-book-body">
                       <h3><Link href={`/${locale}/books/${book.slug}`}>{translation.title}</Link></h3>
                       <p className="catalogue-author">{book.author_name}</p>

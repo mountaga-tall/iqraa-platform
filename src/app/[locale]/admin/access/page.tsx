@@ -3,6 +3,8 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { isLocale } from "@/i18n/config";
 import { setEntitlementStatusAction } from "../access-actions";
 
+type EntitlementRow = { entitlement_id: string; customer_email: string; customer_name: string | null; book_title: string; granted_at: string; suspended_at: string | null; suspension_reason: string | null };
+
 type Props = { params: Promise<{ locale: string }>; searchParams: Promise<{ result?: string }> };
 export default async function AdminAccessPage({ params, searchParams }: Props) {
   const { locale: raw } = await params;
@@ -18,9 +20,9 @@ export default async function AdminAccessPage({ params, searchParams }: Props) {
     <span className="eyebrow">IQRAA · Administration</span><h1>Droits de bibliothèque</h1>
     <p>Un achat validé donne un accès permanent. Une suspension est réversible et chaque action est journalisée.</p>
     {q.result === "saved" && <p className="form-success" role="status">Modification enregistrée.</p>}
-    {q.result === "error" && <p className="form-error" role="alert">La modification n'a pas abouti.</p>}
+    {q.result === "error" && <p className="form-error" role="alert">La modification n’a pas abouti.</p>}
     {error ? <p className="form-error">Appliquez la migration 0008 pour afficher les droits.</p> :
-      <div className="admin-list">{(entitlements ?? []).map((item: any) => <article className="admin-payment" key={item.entitlement_id}>
+      <div className="admin-list">{((entitlements ?? []) as EntitlementRow[]).map((item) => <article className="admin-payment" key={item.entitlement_id}>
         <div><strong>{item.book_title}</strong><p>{item.customer_name || item.customer_email} · {item.customer_email}</p>
           <p>Accès accordé le {new Date(item.granted_at).toLocaleDateString("fr-CI")}</p>
           {item.suspended_at && <p className="form-error">Suspendu : {item.suspension_reason}</p>}</div>

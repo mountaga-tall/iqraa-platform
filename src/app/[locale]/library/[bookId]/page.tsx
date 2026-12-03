@@ -4,6 +4,8 @@ import { FlipbookReader, type FlipbookPage } from "@/components/flipbook-reader"
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { isLocale } from "@/i18n/config";
 
+export const dynamic = "force-dynamic";
+
 type Props = { params: Promise<{ locale: string; bookId: string }> };
 
 const copy = {

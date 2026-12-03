@@ -12,6 +12,8 @@ const labels = {
   ar: { back: "العودة إلى الفهرس", author: "المؤلف", pages: "الصفحات", language: "اللغة الأصلية", buy: "شراء هذا الكتاب", secure: "يتم التحقق من الدفع يدوياً، ثم يُتاح الكتاب للقراءة عبر الإنترنت.", unavailable: "الكتاب غير متاح." }
 } as const;
 
+export const dynamic = "force-dynamic";
+
 type Props = { params: Promise<{ locale: string; slug: string }> };
 export default async function BookDetailPage({ params }: Props) {
   const { locale: raw, slug } = await params;

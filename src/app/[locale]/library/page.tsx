@@ -10,6 +10,8 @@ const labels = {
   ar: { title: "مكتبتي", intro: "ستجد هنا الكتب التي تم تأكيد دفعها.", empty: "مكتبتك فارغة حالياً.", open: "اقرأ عبر الإنترنت", back: "الرئيسية", orders: "طلباتي", signout: "تسجيل الخروج", suspended: "تم تعليق الوصول" }
 } as const;
 
+type LibraryEntitlement = { book_id: string; suspended_at: string | null; granted_at: string; books: { book_translations: { locale: string; title: string; description: string | null }[]; book_pages: { count: number }[] } | null };
+
 type Props = { params: Promise<{ locale: string }> };
 export default async function LibraryPage({ params }: Props) {
   const { locale: raw } = await params;
@@ -23,7 +25,7 @@ export default async function LibraryPage({ params }: Props) {
   const { data: entitlements } = await supabase.from("library_entitlements")
     .select("book_id, suspended_at, granted_at, books(id, book_translations(title, description), book_pages(count))")
     .eq("user_id", profile.id).order("granted_at", { ascending: false });
-  const books = (entitlements ?? []).map((entry: any) => ({
+  const books = ((entitlements ?? []) as unknown as LibraryEntitlement[]).map((entry) => {
     id: entry.book_id,
     suspended: Boolean(entry.suspended_at),
     title: (entry.books?.book_translations ?? []).find((item: any) => item.locale === raw)?.title ?? entry.books?.book_translations?.[0]?.title ?? "IQRAA",

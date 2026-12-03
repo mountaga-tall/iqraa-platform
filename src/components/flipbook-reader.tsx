@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import Image from "next/image";
 
 const HTMLFlipBook = dynamic(() => import("react-pageflip"), { ssr: false });
 
@@ -20,6 +21,7 @@ const labels = {
 } as const;
 
 type FlipPageProps = { page: number; bookId: string; title: string; retryKey: number };
+type FlipBookHandle = { pageFlip: () => { turnToPage: (page: number) => void } };
 
 function FlipPage({ page, bookId, title, retryKey }: FlipPageProps) {
   const [failed, setFailed] = useState(false);
@@ -32,7 +34,7 @@ function FlipPage({ page, bookId, title, retryKey }: FlipPageProps) {
           <div className="iqraa-page-error" role="status">{title}</div>
         ) : (
           // Page images are generated derivatives, served only after server-side entitlement checks.
-          <img src={src} alt={`${title} — page ${page}`} draggable={false} onError={() => setFailed(true)} />
+          <Image src={src} alt={`${title} — page ${page}`} width={840} height={1188} unoptimized draggable={false} onError={() => setFailed(true)} />
         )}
         <span className="iqraa-page-number" aria-hidden="true">{page}</span>
       </div>
@@ -41,7 +43,7 @@ function FlipPage({ page, bookId, title, retryKey }: FlipPageProps) {
 }
 
 export function FlipbookReader({ bookId, title, pageCount, initialPage = 1, locale = "fr" }: FlipbookReaderProps) {
-  const flipRef = useRef<any>(null);
+  const flipRef = useRef<FlipBookHandle | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [currentPage, setCurrentPage] = useState(Math.min(Math.max(initialPage, 1), Math.max(pageCount, 1)));
   const [zoom, setZoom] = useState(1);

@@ -26,9 +26,11 @@ export function FlipbookReader({
   const [page, setPage] = useState(() => Math.max(0, Math.min(pages.length - 1, initialPage - 1)));
   const [zoom, setZoom] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const frame = useRef<HTMLDivElement>(null);
   const touchStart = useRef<number | null>(null);
   const total = pages.length;
+  const step = isMobile ? 1 : 2;
 
   const goTo = useCallback((next: number) => {
     const bounded = Math.max(0, Math.min(total - 1, next));
@@ -60,7 +62,7 @@ export function FlipbookReader({
       window.removeEventListener("keydown", onKey);
       document.removeEventListener("fullscreenchange", onFullscreen);
     };
-  }, [goTo, page]);
+  }, [goTo, page, step]);
 
   if (!total) return <p className="flipbook-empty" role="status">Aucune page disponible pour le moment.</p>;
 
@@ -88,7 +90,7 @@ export function FlipbookReader({
         onTouchEnd={(event) => {
           if (touchStart.current === null) return;
           const delta = (event.changedTouches[0]?.clientX ?? touchStart.current) - touchStart.current;
-          if (Math.abs(delta) > 45) goTo(page + (delta < 0 ? (rtl ? -1 : 1) : (rtl ? 1 : -1)));
+          if (Math.abs(delta) > 45) goTo(page + (delta < 0 ? (rtl ? -step : step) : (rtl ? step : -step)));
           touchStart.current = null;
         }}
         onDoubleClick={() => setZoom((value) => !value)}
@@ -108,7 +110,7 @@ export function FlipbookReader({
       <div className="flipbook-controls">
         <button type="button" className="flipbook-nav" onClick={() => goTo(page - 1)} disabled={page === 0} aria-label={previousLabel}>← <span>{previousLabel}</span></button>
         <span className="flipbook-counter" aria-live="polite">{pageLabel} {page + 1}{facing ? `–${page + 2}` : ""} / {total}</span>
-        <button type="button" className="flipbook-nav" onClick={() => goTo(page + (facing ? 2 : 1))} disabled={page >= total - 1} aria-label={nextLabel}><span>{nextLabel}</span> →</button>
+        <button type="button" className="flipbook-nav" onClick={() => goTo(page + step)} disabled={page >= total - 1} aria-label={nextLabel}><span>{nextLabel}</span> →</button>
       </div>
     </section>
   );

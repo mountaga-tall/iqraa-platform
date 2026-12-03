@@ -20,7 +20,7 @@
     "@supabase/ssr": "^0.7.0",
     "@supabase/supabase-js": "^2.57.0",
     "react-pageflip": "^2.0.3",
-    "pdfjs-dist": "^5.4.394"
+    "pdfjs-dist": "^6.2.108"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

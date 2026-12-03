@@ -37,3 +37,6 @@ Thumbs.db
 /payment-proofs/
 /storage/
 *.pdf
+
+# Generated PDF.js worker (copied by postinstall)
+/public/pdf.worker.min.mjs

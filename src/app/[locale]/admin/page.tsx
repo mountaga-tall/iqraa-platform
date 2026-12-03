@@ -30,6 +30,7 @@ export default async function AdminDashboard({ params }: Props) {
         <article><small>Pages de lecture enregistrées</small><strong>{stats.saved_reading_pages}</strong></article>
       </div>}
     <div className="admin-links">
+      <Link className="admin-link-card" href={`/${raw}/admin/customers`}><strong>Gestion des clients</strong><span>Consulter, suspendre et rétablir les comptes →</span></Link>
       <Link className="admin-link-card" href={`/${raw}/admin/catalogue`}><strong>Catalogue et Flipbooks</strong><span>Créer, importer, convertir et publier les ouvrages →</span></Link>
       <Link className="admin-link-card" href={`/${raw}/admin/payments`}><strong>Vérification des paiements</strong><span>Valider ou rejeter les transactions manuellement →</span></Link>
       <Link className="admin-link-card" href={`/${raw}/admin/access`}><strong>Droits de bibliothèque</strong><span>Suspendre ou rétablir un accès avec journalisation →</span></Link>

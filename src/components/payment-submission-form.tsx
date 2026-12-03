@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 
 type Props = { orderId: string; locale: "fr" | "ar" | "en"; waveLabel: string; orangeLabel: string };

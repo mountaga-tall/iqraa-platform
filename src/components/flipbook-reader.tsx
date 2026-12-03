@@ -64,6 +64,7 @@ export function FlipbookReader({
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "ArrowRight") goTo(page + step);
       if (event.key === "ArrowLeft") goTo(page - step);
+      if ((event.ctrlKey || event.metaKey) && ["s", "p"].includes(event.key.toLowerCase())) event.preventDefault();
       if (event.key === "Escape") setZoom(false);
     };
     const onFullscreen = () => setFullscreen(Boolean(document.fullscreenElement));
@@ -98,6 +99,7 @@ export function FlipbookReader({
       <div
         className={`flipbook-stage${zoom ? " is-zoomed" : ""}`}
         ref={frame}
+        onContextMenu={(event) => event.preventDefault()}
         onTouchStart={(event) => { touchStart.current = event.changedTouches[0]?.clientX ?? null; }}
         onTouchEnd={(event) => {
           if (touchStart.current === null) return;

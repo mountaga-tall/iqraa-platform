@@ -39,7 +39,7 @@ export async function GET(_request: Request, { params }: RouteContext) {
     const pageRows = (book.book_pages ?? []) as { page_number: number; object_key: string }[];
     pageRows.sort((a, b) => a.page_number - b.page_number);
     const pages = await Promise.all(pageRows.map(async (row) => {
-      const { data, error } = await supabase.storage.from("book-pages").createSignedUrl(row.object_key, 90);
+      const { data, error } = await supabase.storage.from("book-pages").createSignedUrl(row.object_key, 3600);
       if (error || !data?.signedUrl) throw new Error("Unable to authorize a page resource.");
       return { pageNumber: row.page_number, url: data.signedUrl };
     }));

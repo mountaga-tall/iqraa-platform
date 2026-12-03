@@ -6,7 +6,7 @@ import { useMemo, useState } from "react";
 import { formatXof } from "@/lib/money";
 import type { Locale } from "@/i18n/config";
 
-type Book = { id: string; slug: string; author_name: string; price_xof: number; cover_url: string | null; category_name: string | null; title: string; description: string | null };
+type Book = { id: string; slug: string; author_name: string; price_xof: number; cover_url: string | null; category_id: string | null; category_name: string | null; title: string; description: string | null };
 type Category = { id: string; name: string };
 type Props = { books: Book[]; categories: Category[]; locale: Locale };
 
@@ -25,7 +25,7 @@ export function CatalogueExplorer({ books, categories, locale }: Props) {
     return books.filter((book) => {
       const matchesQuery = !needle || [book.title, book.author_name, book.description ?? "", book.category_name ?? ""]
         .some((value) => value.toLocaleLowerCase(locale).includes(needle));
-      return matchesQuery && (category === "all" || book.category_name === categories.find((item) => item.id === category)?.name);
+      return matchesQuery && (category === "all" || book.category_id === category);
     });
   }, [books, categories, category, locale, query]);
 

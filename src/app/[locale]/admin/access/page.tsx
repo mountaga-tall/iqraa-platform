@@ -5,6 +5,8 @@ import { setEntitlementStatusAction } from "../access-actions";
 
 type EntitlementRow = { entitlement_id: string; customer_email: string; customer_name: string | null; book_title: string; granted_at: string; suspended_at: string | null; suspension_reason: string | null };
 
+export const dynamic = "force-dynamic";
+
 type Props = { params: Promise<{ locale: string }>; searchParams: Promise<{ result?: string }> };
 export default async function AdminAccessPage({ params, searchParams }: Props) {
   const { locale: raw } = await params;

@@ -850,3 +850,6 @@ html[lang="ar"] .hero h1 {
 .flipbook-spread { transform-style: preserve-3d; perspective: 1400px; }
 @keyframes flipbook-arrive { from { opacity: .5; transform: perspective(1400px) rotateY(-5deg) translateX(10px); } to { opacity: 1; transform: perspective(1400px) rotateY(0) translateX(0); } }
 @media (max-width: 720px) { .order-card { grid-template-columns: 1fr 1fr; } .order-card .button { grid-column: 1 / -1; } }
+
+.library-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-block: 18px; }
+.library-actions form { margin: 0; }

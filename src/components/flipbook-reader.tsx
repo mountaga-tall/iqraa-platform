@@ -16,13 +16,14 @@ type FlipbookReaderProps = {
   closeFullscreenLabel: string;
   onPageChange?: (page: number) => void;
   watermark?: string;
+  initialPage?: number;
 };
 
 export function FlipbookReader({
   pages, title, readerLabel, previousLabel, nextLabel, pageLabel,
   fullscreenLabel, closeFullscreenLabel, onPageChange, watermark
 }: FlipbookReaderProps) {
-  const [page, setPage] = useState(0);
+  const [page, setPage] = useState(() => Math.max(0, Math.min(pages.length - 1, initialPage - 1)));
   const [zoom, setZoom] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
   const frame = useRef<HTMLDivElement>(null);

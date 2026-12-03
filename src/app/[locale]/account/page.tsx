@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { LogoutButton } from "@/components/logout-button";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -34,7 +35,7 @@ export default async function AccountPage({ params }: Props) {
     <>
       <SiteHeader locale={rawLocale} nav={t.nav} brandDescriptor={t.brand.descriptor} />
       <main className="container">
-        <header className="iqraa-page-heading"><span className="eyebrow">{t.account.eyebrow}</span><h1>{title}</h1><p>{auth.user.email}</p></header>
+        <header className="iqraa-page-heading"><span className="eyebrow">{t.account.eyebrow}</span><h1>{title}</h1><p>{auth.user.email}</p><LogoutButton locale={rawLocale} /></header>
         <section className="iqraa-book-grid">
           {library.map((book) => <article className="iqraa-book-card" key={book.id}>
             <div className="iqraa-book-card-content"><h2>{book.title}</h2><p>{book.suspended ? (rawLocale === "ar" ? "تم تعليق الوصول" : rawLocale === "en" ? "Access suspended" : "Accès suspendu") : (rawLocale === "ar" ? "وصول دائم" : rawLocale === "en" ? "Permanent access" : "Accès permanent")}</p>

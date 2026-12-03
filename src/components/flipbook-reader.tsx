@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 export type FlipbookPage = { src: string; alt: string };
+export type FlipbookTocItem = { title: string; page: number };
 
 type FlipbookReaderProps = {
   pages: FlipbookPage[];
@@ -17,11 +18,13 @@ type FlipbookReaderProps = {
   onPageChange?: (page: number) => void;
   watermark?: string;
   initialPage?: number;
+  toc?: FlipbookTocItem[];
+  tocLabel: string;
 };
 
 export function FlipbookReader({
   pages, title, readerLabel, previousLabel, nextLabel, pageLabel,
-  fullscreenLabel, closeFullscreenLabel, onPageChange, watermark, initialPage = 1
+  fullscreenLabel, closeFullscreenLabel, onPageChange, watermark, initialPage = 1, toc = [], tocLabel
 }: FlipbookReaderProps) {
   const [page, setPage] = useState(() => Math.max(0, Math.min(pages.length - 1, initialPage - 1)));
   const [zoom, setZoom] = useState(false);
@@ -82,6 +85,7 @@ export function FlipbookReader({
     <section className={`flipbook-shell${fullscreen ? " is-fullscreen" : ""}`} aria-label={readerLabel}>
       <div className="flipbook-toolbar">
         <strong className="flipbook-title">{title}</strong>
+        {toc.length > 0 && <details className="flipbook-toc"><summary>{tocLabel}</summary><nav aria-label={tocLabel}>{toc.map((item, index) => <button type="button" key={`${item.page}-${index}`} onClick={() => goTo(item.page - 1)}>{item.title}<small>{item.page}</small></button>)}</nav></details>}
         <div className="flipbook-tools">
           <button type="button" className="flipbook-tool" onClick={() => setZoom((value) => !value)} aria-pressed={zoom}>
             {zoom ? "−" : "+"} <span>{zoom ? "100%" : "Zoom"}</span>

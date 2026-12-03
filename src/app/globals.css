@@ -865,3 +865,12 @@ html[lang="ar"] .hero h1 {
 .catalogue-category-tag { display: inline-flex; margin-block: 3px 8px; padding: 4px 8px; border-radius: 99px; background: #f2f0e6; color: var(--iqra-olive); font-size: 10px; font-weight: 750; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 @media (max-width: 620px) { .catalogue-filters { grid-template-columns: 1fr; } }
+
+.flipbook-toc { position: relative; }
+.flipbook-toc summary { min-height: 38px; display: inline-flex; align-items: center; padding: 0 12px; border: 1px solid #d9d6c9; border-radius: 7px; background: #fff; color: var(--iqra-green-deep); font-size: 12px; font-weight: 750; cursor: pointer; list-style: none; }
+.flipbook-toc summary::-webkit-details-marker { display: none; }
+.flipbook-toc nav { position: absolute; z-index: 8; top: calc(100% + 7px); inset-inline-start: 0; width: min(320px, 82vw); max-height: 55vh; overflow: auto; padding: 7px; border: 1px solid var(--iqra-line); border-radius: 9px; background: #fff; box-shadow: var(--iqra-shadow); }
+.flipbook-toc nav button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 10px; border: 0; border-radius: 5px; background: transparent; color: var(--iqra-ink); text-align: start; font: inherit; font-size: 12px; cursor: pointer; }
+.flipbook-toc nav button:hover { background: #f5f2e8; }
+.flipbook-toc nav small { color: var(--iqra-muted); font-variant-numeric: tabular-nums; }
+.profile-card { margin-top: 24px; }

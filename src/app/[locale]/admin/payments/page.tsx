@@ -1,0 +1,34 @@
+import { notFound, redirect } from "next/navigation";
+import { reviewPaymentAction } from "../../commerce-actions";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { isLocale } from "@/i18n/config";
+
+type Props = { params: Promise<{ locale: string }> };
+export default async function AdminPaymentsPage({ params }: Props) {
+  const { locale: raw } = await params;
+  if (!isLocale(raw)) notFound();
+  const supabase = await createSupabaseServerClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect(`/${raw}/login`);
+  const { data: admin } = await supabase.from("users").select("id, role, disabled_at").eq("auth_user_id", user.id).maybeSingle();
+  if (!admin || admin.role !== "ADMIN" || admin.disabled_at) notFound();
+  const { data: submissions } = await supabase.from("payment_submissions")
+    .select("id, method, transaction_reference, payer_phone, status, submitted_at, orders(order_number, total_amount, order_items(book_title_snapshot))")
+    .eq("status", "SUBMITTED").order("submitted_at", { ascending: true });
+  return <main className="container admin-page">
+    <span className="eyebrow">IQRAA · Administration</span><h1>Vérification des paiements</h1>
+    <p>Vérifiez chaque référence dans le compte marchand Wave ou Orange Money avant de valider. Une capture d'écran ne constitue pas une preuve suffisante.</p>
+    {!submissions?.length ? <div className="catalogue-empty"><h2>Aucun paiement en attente</h2></div> :
+      <div className="admin-list">{submissions.map((item: any) => <article className="admin-payment" key={item.id}>
+        <div><strong>Commande #{item.orders?.order_number}</strong><p>{item.orders?.order_items?.[0]?.book_title_snapshot}</p>
+          <p>{item.method === "WAVE" ? "Wave" : "Orange Money"} · {item.transaction_reference}</p>
+          <p>{item.payer_phone || "Téléphone non renseigné"} · {new Date(item.submitted_at).toLocaleString("fr-CI")}</p></div>
+        <form action={reviewPaymentAction} className="admin-review">
+          <input type="hidden" name="locale" value={raw} /><input type="hidden" name="submissionId" value={item.id} />
+          <label>Note interne <input name="note" maxLength={1000} /></label>
+          <div><button className="button button-gold" name="approve" value="true">Valider et donner accès</button>
+            <button className="button button-outline" name="approve" value="false">Rejeter</button></div>
+        </form>
+      </article>)}</div>}
+  </main>;
+}

@@ -5,6 +5,8 @@ import { isLocale } from "@/i18n/config";
 
 type PaymentRow = { id: string; method: string; transaction_reference: string; payer_phone: string | null; submitted_at: string; orders: { order_number: number; total_amount: number; order_items: { book_title_snapshot: string }[] }[] };
 
+export const dynamic = "force-dynamic";
+
 type Props = { params: Promise<{ locale: string }> };
 export default async function AdminPaymentsPage({ params }: Props) {
   const { locale: raw } = await params;

@@ -15,7 +15,7 @@ export default async function CataloguePage({ params }: Props) {
   const { locale: rawLocale } = await params;
   if (!isLocale(rawLocale)) notFound();
   const t = getDictionary(rawLocale);
-  let books: Array<{ id: string; slug: string; price_xof: number; author_name: string; page_count: number | null; title: string; description: string | null }> = [];
+  let books: Array<{ id: string; slug: string; price_xof: number; author_name: string; page_count: number | null; cover_object_key: string | null; title: string; description: string | null }> = [];
 
   try {
     const admin = createSupabaseAdminClient();

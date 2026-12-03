@@ -107,7 +107,7 @@ export function FlipbookReader({ bookId, title, pageCount, initialPage = 1, loca
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [currentPage]);
+  }, [currentPage, goTo]);
 
   if (!bookId || safePageCount < 1) return <p role="alert">{t.unavailable}</p>;
 

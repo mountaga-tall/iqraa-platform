@@ -20,8 +20,8 @@ export default async function NotificationsPage({ params }: Props) {
   const supabase = await createSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect(`/${raw}/login`);
-  const { data: profile } = await supabase.from("users").select("id").eq("auth_user_id", user.id).maybeSingle();
-  if (!profile) redirect(`/${raw}/login`);
+  const { data: profile } = await supabase.from("users").select("id, disabled_at").eq("auth_user_id", user.id).maybeSingle();
+  if (!profile || profile.disabled_at) redirect(`/${raw}/login`);
   const { data } = await supabase.from("notifications").select("id, type, reference_id, read_at, created_at")
     .eq("user_id", profile.id).order("created_at", { ascending: false }).limit(50);
   const rows = (data ?? []) as NotificationRow[];

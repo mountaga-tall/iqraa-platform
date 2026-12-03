@@ -4,6 +4,7 @@ import { useState } from "react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
 
 type Props = { bookId: string; title: string };
+type PdfOutlineNode = { title: string; dest: string | unknown[] | null; items?: PdfOutlineNode[] };
 
 function blobFromCanvas(canvas: HTMLCanvasElement): Promise<Blob> {
   return new Promise((resolve, reject) => {
@@ -44,6 +45,19 @@ export function BookImporter({ bookId, title }: Props) {
       const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
       pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
       const pdfDocument = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+      const outline = await pdfDocument.getOutline() as PdfOutlineNode[] | null;
+      const toc: { title: string; page: number }[] = [];
+      for (const item of outline ?? []) {
+        try {
+          const destination = Array.isArray(item.dest) ? item.dest : typeof item.dest === "string" ? await pdfDocument.getDestination(item.dest) as unknown[] | null : null;
+          if (destination?.[0]) {
+            const pageIndex = await pdfDocument.getPageIndex(destination[0] as Parameters<typeof pdfDocument.getPageIndex>[0]);
+            if (pageIndex >= 0) toc.push({ title: item.title, page: pageIndex + 1 });
+          }
+        } catch {
+          // Ignore malformed outline entries; the page sequence remains readable.
+        }
+      }
       const pageRows: { book_id: string; page_number: number; object_key: string; width: number; height: number }[] = [];
       let coverKey = "";
 
@@ -82,7 +96,7 @@ export function BookImporter({ bookId, title }: Props) {
       const inserted = await supabase.from("book_pages").insert(pageRows);
       if (inserted.error) throw inserted.error;
       const updated = await supabase.from("books").update({
-        source_object_key: sourceKey, cover_object_key: coverKey, page_count: pdfDocument.numPages
+        source_object_key: sourceKey, cover_object_key: coverKey, page_count: pdfDocument.numPages, toc
       }).eq("id", bookId);
       if (updated.error) throw updated.error;
       setStatus(`Import terminé : ${pdfDocument.numPages} pages converties et stockées en privé.`);

@@ -16,7 +16,7 @@ export default async function AdminSettingsPage({ params, searchParams }: Props)
   const { data: settings } = await supabase.from("payment_settings").select("*").eq("id", true).maybeSingle();
   return <main className="container admin-page">
     <span className="eyebrow">IQRAA · Administration</span><h1>Paramètres de paiement</h1>
-    <p>Renseignez les instructions de paiement que les clients verront après avoir créé leur commande. N'inscrivez jamais de PIN, OTP ou code secret.</p>
+    <p>Renseignez les instructions de paiement que les clients verront après avoir créé leur commande. N’inscrivez jamais de PIN, OTP ou code secret.</p>
     {q.result === "saved" && <p className="form-success" role="status">Paramètres enregistrés.</p>}
     {q.error && <p className="form-error" role="alert">Vérifiez les informations saisies.</p>}
     <section className="admin-create-card">

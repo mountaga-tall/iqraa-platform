@@ -858,3 +858,10 @@ html[lang="ar"] .hero h1 {
 .catalogue-cover img, .book-detail-cover img { object-fit: cover; }
 
 .auth-form textarea { width: 100%; min-height: 90px; padding: 10px 13px; border: 1px solid #d8d8cb; border-radius: 7px; background: #fff; color: var(--iqra-ink); font: inherit; resize: vertical; }
+
+.catalogue-filters { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(190px, .7fr); gap: 12px; margin: 0 0 24px; }
+.catalogue-search input, .catalogue-category select { width: 100%; min-height: 46px; padding: 10px 14px; border: 1px solid var(--iqra-line); border-radius: 8px; background: #fff; color: var(--iqra-ink); font: inherit; font-size: 13px; }
+.catalogue-search input:focus, .catalogue-category select:focus { outline: 2px solid rgb(23 107 80 / 22%); border-color: var(--iqra-green); }
+.catalogue-category-tag { display: inline-flex; margin-block: 3px 8px; padding: 4px 8px; border-radius: 99px; background: #f2f0e6; color: var(--iqra-olive); font-size: 10px; font-weight: 750; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@media (max-width: 620px) { .catalogue-filters { grid-template-columns: 1fr; } }

@@ -13,6 +13,8 @@ const statusKey: Record<string, keyof typeof labels.fr> = {
   PENDING_PAYMENT: "pending", UNDER_REVIEW: "review", PAID: "paid", REJECTED: "rejected", CANCELLED: "cancelled", REFUNDED: "refunded"
 };
 
+type OrderRow = { id: string; order_number: number; status: string; total_amount: number; created_at: string; order_items: { book_title_snapshot: string }[] };
+
 type Props = { params: Promise<{ locale: string }> };
 export default async function OrdersPage({ params }: Props) {
   const { locale: raw } = await params;
@@ -30,7 +32,7 @@ export default async function OrdersPage({ params }: Props) {
     <Link className="auth-link" href={`/${raw}/library`}>← {t.library}</Link>
     <span className="eyebrow">IQRAA</span><h1>{t.title}</h1><p>{t.intro}</p>
     {!orders?.length ? <div className="catalogue-empty"><h2>{t.empty}</h2></div> :
-      <div className="order-list">{orders.map((order: any) => <article className="order-card" key={order.id}>
+      <div className="order-list">{(orders as OrderRow[]).map((order) => <article className="order-card" key={order.id}>
         <div><strong>#{order.order_number} · {order.order_items?.[0]?.book_title_snapshot}</strong>
           <p>{new Date(order.created_at).toLocaleDateString(raw === "ar" ? "ar-CI" : raw === "en" ? "en-CI" : "fr-CI")}</p></div>
         <strong>{formatXof(Number(order.total_amount), raw)}</strong>

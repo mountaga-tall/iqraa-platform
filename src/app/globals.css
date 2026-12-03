@@ -782,3 +782,49 @@ html[lang="ar"] .hero h1 {
 .admin-review > div { display: flex; flex-wrap: wrap; gap: 8px; }
 .admin-review .button { min-height: 40px; padding-inline: 13px; border: 0; cursor: pointer; }
 @media (max-width: 680px) { .payment-instructions, .admin-payment { grid-template-columns: 1fr; } }
+
+/* Catalogue and book detail */
+.catalogue-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 18px; }
+.catalogue-book { overflow: hidden; border: 1px solid var(--iqra-line); border-radius: 13px; background: #fff; box-shadow: 0 8px 26px rgb(36 39 31 / 4%); }
+.catalogue-cover, .book-detail-cover { min-height: 205px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: radial-gradient(circle at 50% 40%, rgb(200 164 93 / 30%), transparent 45%), linear-gradient(145deg, #104b38, #6b7043); color: var(--iqra-gold-light); }
+.catalogue-cover span, .book-detail-cover span { font-family: var(--font-arabic); font-size: 58px; }
+.catalogue-cover small, .book-detail-cover strong { font-size: 11px; font-weight: 850; letter-spacing: .3em; }
+.catalogue-book-body { padding: 18px; }
+.catalogue-book h3 { margin: 0; color: var(--iqra-green-deep); font-size: 17px; }
+.catalogue-author { margin: 5px 0; color: var(--iqra-olive); font-size: 11px; font-weight: 750; }
+.catalogue-description { min-height: 55px; color: var(--iqra-muted); font-size: 12px; }
+.catalogue-book-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; }
+.catalogue-book-bottom strong { color: var(--iqra-green-deep); font-size: 14px; }
+.book-detail-page { min-height: 78vh; padding-block: 42px 90px; }
+.book-detail-grid { display: grid; grid-template-columns: minmax(230px, .7fr) 1.3fr; gap: clamp(28px, 6vw, 70px); align-items: start; margin-top: 25px; }
+.book-detail-cover { min-height: 440px; border-radius: 12px; box-shadow: var(--iqra-shadow); }
+.book-detail-cover span { font-size: 92px; }
+.book-detail-content h1 { margin: 12px 0; color: var(--iqra-green-deep); font-size: clamp(30px, 4.5vw, 48px); line-height: 1.15; }
+.book-detail-content h2 { color: var(--iqra-olive); font-size: 18px; font-weight: 600; }
+.book-detail-author, .book-detail-meta { color: var(--iqra-muted); font-size: 13px; }
+.book-detail-description { max-width: 680px; margin-block: 24px; color: var(--iqra-ink); line-height: 1.9; white-space: pre-wrap; }
+.book-detail-price { display: block; margin-bottom: 18px; color: var(--iqra-green); font-size: 27px; }
+.book-detail-content form .button { border: 0; cursor: pointer; }
+.book-detail-secure { max-width: 500px; color: var(--iqra-muted); font-size: 11px; }
+.admin-create-card { margin-block: 28px; padding: 24px; border: 1px solid var(--iqra-line); border-radius: 12px; background: #fff; }
+.admin-create-card h2, .admin-books h2 { margin-top: 0; color: var(--iqra-green-deep); }
+.admin-book-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.admin-book-form label, .book-importer label { display: grid; gap: 6px; font-size: 12px; font-weight: 750; }
+.admin-book-form input, .admin-book-form textarea, .admin-book-form select, .book-importer input { width: 100%; min-height: 40px; padding: 9px 11px; border: 1px solid #d8d8cb; border-radius: 7px; background: #fff; color: var(--iqra-ink); font: inherit; }
+.admin-book-form fieldset { display: grid; gap: 10px; padding: 14px; border: 1px solid var(--iqra-line); border-radius: 8px; }
+.admin-book-form legend { padding-inline: 6px; color: var(--iqra-green); font-size: 12px; font-weight: 800; }
+.admin-book-form > button { justify-self: start; border: 0; cursor: pointer; }
+.admin-books { margin-top: 34px; }
+.admin-book { margin-block: 14px; padding: 20px; border: 1px solid var(--iqra-line); border-radius: 12px; background: #fff; }
+.admin-book-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.admin-book-heading p { margin: 5px 0; color: var(--iqra-muted); font-size: 11px; }
+.book-importer { display: grid; gap: 12px; margin-top: 15px; padding: 15px; border-radius: 8px; background: #f7f6ef; }
+.book-importer strong { color: var(--iqra-green-deep); font-size: 13px; }
+.book-importer .button { justify-self: start; }
+.import-status { margin: 0; color: var(--iqra-green-deep); font-size: 12px; }
+@media (max-width: 700px) {
+  .book-detail-grid { grid-template-columns: 1fr; }
+  .book-detail-cover { min-height: 270px; }
+  .admin-book-form { grid-template-columns: 1fr; }
+  .admin-book-heading { align-items: flex-start; flex-direction: column; }
+}

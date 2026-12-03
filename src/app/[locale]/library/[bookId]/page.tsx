@@ -37,10 +37,9 @@ export default async function BookReaderPage({ params }: Props) {
   const translation = (book.book_translations as { title: string }[] | null)?.[0];
   const rows = (book.book_pages as { page_number: number; object_key: string }[] | null) ?? [];
   rows.sort((a, b) => a.page_number - b.page_number);
-  const pages: FlipbookPage[] = await Promise.all(rows.map(async (row) => {
-    const { data, error } = await supabase.storage.from("book-pages").createSignedUrl(row.object_key, 3600);
-    if (error || !data?.signedUrl) throw new Error("Unable to authorize a Flipbook page.");
-    return { src: data.signedUrl, alt: `${translation?.title ?? "IQRAA"} — ${t.page} ${row.page_number}` };
+  const pages: FlipbookPage[] = rows.map((row) => ({
+    src: `/api/library/${bookId}/pages/${row.page_number}`,
+    alt: `${translation?.title ?? "IQRAA"} — ${t.page} ${row.page_number}`
   }));
 
   if (!pages.length) return <main className="container" style={{ paddingBlock: 64 }}>

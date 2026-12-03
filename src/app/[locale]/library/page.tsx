@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { signOutAction } from "../auth-actions";
 import { isLocale } from "@/i18n/config";
 
 const labels = {
   fr: { title: "Ma bibliothèque", intro: "Retrouvez ici les ouvrages dont le paiement a été validé.", empty: "Votre bibliothèque est encore vide.", open: "Lire en ligne", back: "Accueil", suspended: "Accès suspendu" },
-  en: { title: "My library", intro: "Find the books whose payment has been approved.", empty: "Your library is empty for now.", open: "Read online", back: "Home", suspended: "Access suspended" },
-  ar: { title: "مكتبتي", intro: "ستجد هنا الكتب التي تم تأكيد دفعها.", empty: "مكتبتك فارغة حالياً.", open: "اقرأ عبر الإنترنت", back: "الرئيسية", suspended: "تم تعليق الوصول" }
+  en: { title: "My library", intro: "Find the books whose payment has been approved.", empty: "Your library is empty for now.", open: "Read online", back: "Home", orders: "My orders", signout: "Sign out", suspended: "Access suspended" },
+  ar: { title: "مكتبتي", intro: "ستجد هنا الكتب التي تم تأكيد دفعها.", empty: "مكتبتك فارغة حالياً.", open: "اقرأ عبر الإنترنت", back: "الرئيسية", orders: "طلباتي", signout: "تسجيل الخروج", suspended: "تم تعليق الوصول" }
 } as const;
 
 type Props = { params: Promise<{ locale: string }> };
@@ -31,7 +32,7 @@ export default async function LibraryPage({ params }: Props) {
   }));
   return <main className="container library-page">
     <Link className="text-link" style={{ color: "var(--iqra-green)" }} href={`/${raw}`}>← {t.back}</Link>
-    <span className="eyebrow">IQRAA</span><h1>{t.title}</h1><p>{t.intro}</p>
+    <span className="eyebrow">IQRAA</span><h1>{t.title}</h1><p>{t.intro}</p><div className="library-actions"><Link className="button button-small button-outline" href={`/${raw}/orders`}>{t.orders}</Link><form action={signOutAction}><input type="hidden" name="locale" value={raw} /><button className="button button-small button-outline" type="submit">{t.signout}</button></form></div>
     {books.length === 0 ? <div className="catalogue-empty"><h2>{t.empty}</h2></div> :
       <div className="library-grid">{books.map((book) => <article className="library-book" key={book.id}>
         <span className="library-book-mark" aria-hidden="true">۞</span><h2>{book.title}</h2>

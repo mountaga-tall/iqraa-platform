@@ -13,7 +13,7 @@ IQRAA est une bibliothèque numérique islamique trilingue. Chaque ouvrage est v
 
 ## Fonctionnalités présentes dans cette branche
 
-- Inscription et connexion via Supabase Auth.
+- Inscription, connexion, confirmation e-mail, récupération du mot de passe et profil client via Supabase Auth.
 - Catalogue public alimenté par les ouvrages publiés et fiches trilingues.
 - Commande individuelle calculée côté serveur en XOF.
 - Déclaration d'une référence Wave ou Orange Money ; aucune capture ne valide un paiement automatiquement.
@@ -36,7 +36,7 @@ Le lecteur ne reçoit jamais le PDF maître. Les pages converties sont néanmoin
 ## Configuration Supabase
 
 1. Créer un projet Supabase.
-2. Exécuter dans l'ordre les migrations `database/migrations/0001` à `0009` dans l'éditeur SQL.
+2. Exécuter dans l'ordre les migrations `database/migrations/0001` à `0012` dans l'éditeur SQL.
 3. Configurer `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_ANON_KEY` dans l'environnement local et sur l'hébergeur.
 4. Activer la confirmation d'adresse e-mail et configurer les URL de redirection de l'application.
 5. Créer un premier compte via `/fr/register`.

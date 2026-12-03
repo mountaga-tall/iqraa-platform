@@ -828,3 +828,25 @@ html[lang="ar"] .hero h1 {
   .admin-book-form { grid-template-columns: 1fr; }
   .admin-book-heading { align-items: flex-start; flex-direction: column; }
 }
+
+/* Admin dashboard and order history */
+.admin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-block: 28px; }
+.admin-stats article { display: grid; gap: 7px; padding: 20px; border: 1px solid var(--iqra-line); border-radius: 11px; background: #fff; }
+.admin-stats small { color: var(--iqra-muted); font-size: 11px; }
+.admin-stats strong { color: var(--iqra-green-deep); font-size: 23px; }
+.admin-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 26px; }
+.admin-link-card { display: grid; gap: 8px; padding: 22px; border: 1px solid var(--iqra-line); border-radius: 11px; background: #fff; transition: transform .18s ease, box-shadow .18s ease; }
+.admin-link-card:hover { transform: translateY(-2px); box-shadow: var(--iqra-shadow); }
+.admin-link-card strong { color: var(--iqra-green-deep); font-size: 15px; }
+.admin-link-card span { color: var(--iqra-muted); font-size: 12px; }
+.order-list { display: grid; gap: 12px; margin-top: 25px; }
+.order-card { display: grid; grid-template-columns: 1.5fr .8fr .8fr auto; align-items: center; gap: 15px; padding: 18px; border: 1px solid var(--iqra-line); border-radius: 10px; background: #fff; }
+.order-card p { margin: 4px 0 0; color: var(--iqra-muted); font-size: 11px; }
+.order-card > strong { color: var(--iqra-green-deep); font-size: 13px; }
+.order-status { display: inline-flex; justify-self: start; padding: 5px 9px; border-radius: 99px; background: #f1f0e8; color: var(--iqra-olive-dark); font-size: 10px; font-weight: 800; }
+.status-paid { background: #eaf5ec; color: #24643d; }
+.status-under_review { background: #fff5df; color: #815d19; }
+.status-rejected { background: #fff0ee; color: #9a2d24; }
+.flipbook-spread { transform-style: preserve-3d; perspective: 1400px; }
+@keyframes flipbook-arrive { from { opacity: .5; transform: perspective(1400px) rotateY(-5deg) translateX(10px); } to { opacity: 1; transform: perspective(1400px) rotateY(0) translateX(0); } }
+@media (max-width: 720px) { .order-card { grid-template-columns: 1fr 1fr; } .order-card .button { grid-column: 1 / -1; } }

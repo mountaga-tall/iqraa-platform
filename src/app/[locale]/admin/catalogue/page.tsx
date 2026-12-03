@@ -59,7 +59,6 @@ export default async function AdminCataloguePage({ params, searchParams }: Props
         const translations = book.book_translations ?? [];
         const pages = (book.book_pages ?? []).length;
         const title = translations.find((item) => item.locale === raw)?.title ?? translations[0]?.title ?? book.slug;
-        const category = categoryRows.find((item) => item.id === book.category_id);
         return <article className="admin-book" key={book.id}>
           <div className="admin-book-heading"><div><strong>{title}</strong><p>{book.slug} · {book.price_xof} FCFA · {pages} pages · {book.status}</p></div>
             <div className="admin-book-actions">

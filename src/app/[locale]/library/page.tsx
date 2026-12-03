@@ -10,9 +10,17 @@ const labels = {
   ar: { title: "مكتبتي", intro: "ستجد هنا الكتب التي تم تأكيد دفعها.", empty: "مكتبتك فارغة حالياً.", open: "اقرأ عبر الإنترنت", back: "الرئيسية", orders: "طلباتي", signout: "تسجيل الخروج", suspended: "تم تعليق الوصول" }
 } as const;
 
-type LibraryEntitlement = { book_id: string; suspended_at: string | null; granted_at: string; books: { book_translations: { locale: string; title: string; description: string | null }[]; book_pages: { count: number }[] } | null };
-
+type LibraryEntitlement = {
+  book_id: string;
+  suspended_at: string | null;
+  granted_at: string;
+  books: {
+    book_translations: { locale: string; title: string; description: string | null }[];
+    book_pages: { count: number }[];
+  } | null;
+};
 type Props = { params: Promise<{ locale: string }> };
+
 export default async function LibraryPage({ params }: Props) {
   const { locale: raw } = await params;
   if (!isLocale(raw)) notFound();
@@ -23,18 +31,27 @@ export default async function LibraryPage({ params }: Props) {
   const { data: profile } = await supabase.from("users").select("id, disabled_at").eq("auth_user_id", user.id).maybeSingle();
   if (!profile || profile.disabled_at) redirect(`/${raw}/login`);
   const { data: entitlements } = await supabase.from("library_entitlements")
-    .select("book_id, suspended_at, granted_at, books(id, book_translations(title, description), book_pages(count))")
+    .select("book_id, suspended_at, granted_at, books(id, book_translations(title, description, locale), book_pages(count))")
     .eq("user_id", profile.id).order("granted_at", { ascending: false });
   const books = ((entitlements ?? []) as unknown as LibraryEntitlement[]).map((entry) => {
-    id: entry.book_id,
-    suspended: Boolean(entry.suspended_at),
-    title: (entry.books?.book_translations ?? []).find((item: any) => item.locale === raw)?.title ?? entry.books?.book_translations?.[0]?.title ?? "IQRAA",
-    description: (entry.books?.book_translations ?? []).find((item: any) => item.locale === raw)?.description ?? entry.books?.book_translations?.[0]?.description ?? "",
-    pages: entry.books?.book_pages?.[0]?.count ?? 0
-  }));
+    const translations = entry.books?.book_translations ?? [];
+    const translation = translations.find((item) => item.locale === raw) ?? translations[0];
+    return {
+      id: entry.book_id,
+      suspended: Boolean(entry.suspended_at),
+      title: translation?.title ?? "IQRAA",
+      description: translation?.description ?? "",
+      pages: entry.books?.book_pages?.[0]?.count ?? 0
+    };
+  });
+
   return <main className="container library-page">
     <Link className="text-link" style={{ color: "var(--iqra-green)" }} href={`/${raw}`}>← {t.back}</Link>
-    <span className="eyebrow">IQRAA</span><h1>{t.title}</h1><p>{t.intro}</p><div className="library-actions"><Link className="button button-small button-outline" href={`/${raw}/orders`}>{t.orders}</Link><form action={signOutAction}><input type="hidden" name="locale" value={raw} /><button className="button button-small button-outline" type="submit">{t.signout}</button></form></div>
+    <span className="eyebrow">IQRAA</span><h1>{t.title}</h1><p>{t.intro}</p>
+    <div className="library-actions">
+      <Link className="button button-small button-outline" href={`/${raw}/orders`}>{t.orders}</Link>
+      <form action={signOutAction}><input type="hidden" name="locale" value={raw} /><button className="button button-small button-outline" type="submit">{t.signout}</button></form>
+    </div>
     {books.length === 0 ? <div className="catalogue-empty"><h2>{t.empty}</h2></div> :
       <div className="library-grid">{books.map((book) => <article className="library-book" key={book.id}>
         <span className="library-book-mark" aria-hidden="true">۞</span><h2>{book.title}</h2>

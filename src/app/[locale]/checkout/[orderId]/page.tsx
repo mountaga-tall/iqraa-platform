@@ -23,8 +23,8 @@ export default async function CheckoutPage({ params, searchParams }: Props) {
   const supabase = await createSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect(`/${raw}/login`);
-  const { data: profile } = await supabase.from("users").select("id").eq("auth_user_id", user.id).maybeSingle();
-  if (!profile) redirect(`/${raw}/login`);
+  const { data: profile } = await supabase.from("users").select("id, disabled_at").eq("auth_user_id", user.id).maybeSingle();
+  if (!profile || profile.disabled_at) redirect(`/${raw}/login`);
   const { data: order } = await supabase.from("orders")
     .select("id, order_number, status, total_amount, order_items(book_title_snapshot)")
     .eq("id", orderId).eq("user_id", profile.id).maybeSingle();

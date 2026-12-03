@@ -42,13 +42,13 @@ export function BookImporter({ bookId, title }: Props) {
       if (sourceUpload.error) throw sourceUpload.error;
 
       const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
-      const document = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()), disableWorker: true }).promise;
+      const pdfDocument = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()), disableWorker: true }).promise;
       const pageRows: { book_id: string; page_number: number; object_key: string; width: number; height: number }[] = [];
 
-      for (let pageNumber = 1; pageNumber <= document.numPages; pageNumber += 1) {
-        const pdfPage = await document.getPage(pageNumber);
+      for (let pageNumber = 1; pageNumber <= pdfDocument.numPages; pageNumber += 1) {
+        const pdfPage = await pdfDocument.getPage(pageNumber);
         const viewport = pdfPage.getViewport({ scale: 1.45 });
-        const canvas = document.createElement("canvas");
+        const canvas = window.document.createElement("canvas");
         canvas.width = Math.ceil(viewport.width);
         canvas.height = Math.ceil(viewport.height);
         const context = canvas.getContext("2d");
@@ -64,7 +64,7 @@ export function BookImporter({ bookId, title }: Props) {
           book_id: bookId, page_number: pageNumber, object_key: objectKey,
           width: canvas.width, height: canvas.height
         });
-        setProgress(Math.round((pageNumber / document.numPages) * 100));
+        setProgress(Math.round((pageNumber / pdfDocument.numPages) * 100));
         canvas.width = 0;
         canvas.height = 0;
         pdfPage.cleanup();
@@ -75,10 +75,10 @@ export function BookImporter({ bookId, title }: Props) {
       const inserted = await supabase.from("book_pages").insert(pageRows);
       if (inserted.error) throw inserted.error;
       const updated = await supabase.from("books").update({
-        source_object_key: sourceKey, page_count: document.numPages
+        source_object_key: sourceKey, page_count: pdfDocument.numPages
       }).eq("id", bookId);
       if (updated.error) throw updated.error;
-      setStatus(`Import terminé : ${document.numPages} pages converties et stockées en privé.`);
+      setStatus(`Import terminé : ${pdfDocument.numPages} pages converties et stockées en privé.`);
     } catch (error) {
       setStatus(error instanceof Error ? error.message : "Import impossible. Vérifiez les paramètres Supabase.");
     } finally {

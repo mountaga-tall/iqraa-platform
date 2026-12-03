@@ -11,16 +11,16 @@
     "home": "Home",
     "catalogue": "Catalogue",
     "about": "About",
-    "account": "My account",
+    "account": "My library",
     "language": "Language",
     "navigation": "Main navigation"
   },
   "a11y": { "skipToContent": "Skip to content" },
   "account": {
     "eyebrow": "Customer area",
-    "title": "Your personal library is taking shape.",
-    "description": "Account creation and access to purchased books will be enabled when the platform opens.",
-    "status": "Coming soon"
+    "title": "Your library, one page away.",
+    "description": "Create an account, purchase books individually and find them in your private library once payment is approved.",
+    "status": "Private online reading"
   },
   "hero": {
     "eyebrow": "Your Islamic digital library",

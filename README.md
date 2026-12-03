@@ -1,41 +1,61 @@
 # IQRAA — Bibliothèque numérique
 
-**Signature officielle :** La connaissance à portée de page.
+**Signature :** La connaissance à portée de page.
 
-IQRAA est conçue comme une bibliothèque numérique islamique : les ouvrages sont vendus individuellement et consultés exclusivement dans un Flipbook en ligne après validation manuelle du paiement.
-
-> **État du projet :** fondations techniques et interface multilingue en cours. Le catalogue commercial, les comptes, les paiements, l'administration et le lecteur protégé ne sont pas encore opérationnels. Ne pas présenter cette version comme une boutique prête à encaisser des paiements.
+IQRAA est une bibliothèque numérique islamique trilingue. Chaque ouvrage est vendu individuellement, le paiement Wave ou Orange Money est vérifié manuellement, puis le livre rejoint la bibliothèque privée du client pour une lecture en ligne au format Flipbook.
 
 ## Identité
 
-- Marque : **IQRAA** — اقرأ
-- Positionnement : bibliothèque numérique islamique, éditoriale, accessible et soignée.
-- Palette : vert olive `#6B7043`, vert islamique `#176B50`, or `#C8A45D`, ivoire `#FFFDF7`, encre `#24271F`.
-- Langues : français (`fr`), arabe (`ar`), anglais (`en`).
-- L'interface arabe utilise `dir="rtl"` ; les langues des livres restent indépendantes de la langue de navigation.
+- Marque : **IQRAA — اقرأ**
+- Langues : français, arabe (RTL) et anglais.
+- Palette : olive `#6B7043`, vert `#176B50`, or `#C8A45D`, ivoire `#FFFDF7`.
+- Signature : « La connaissance à portée de page. »
 
-## Règles commerciales retenues
+## Fonctionnalités présentes dans cette branche
 
-- Un prix individuel par ouvrage ; pas de packs.
-- Paiements prévus : Wave et Orange Money, avec vérification manuelle par l'administration.
-- Un accès permanent est accordé après confirmation réelle du paiement.
-- La lecture client est exclusivement en ligne ; aucun PDF maître ne doit être remis au navigateur.
-- Retirer un ouvrage du catalogue ne supprime pas les droits déjà accordés ; une suspension administrative reste possible.
+- Inscription, connexion, confirmation e-mail, récupération du mot de passe et profil client via Supabase Auth.
+- Catalogue public avec recherche, catégories, filtres et fiches trilingues.
+- Commande individuelle calculée côté serveur en XOF.
+- Déclaration d'une référence Wave ou Orange Money ; aucune capture ne valide un paiement automatiquement.
+- Espace client : profil, bibliothèque, historique des commandes, notifications de paiement, assistance et reprise de lecture.
+- Administration protégée : statistiques, catalogue, import PDF, contrôle des paiements et instructions marchandes.
+- Conversion du PDF source en pages WebP, stockées dans un bucket privé.
+- Lecteur Flipbook adaptatif : double page sur grand écran, page simple sur mobile, navigation clavier/tactile, zoom, plein écran et progression.
+- Accès contrôlé par session et droit de bibliothèque ; liens des pages signés pour une durée limitée.
 
-## Architecture cible
+## Architecture
 
-- Next.js App Router, React et TypeScript.
-- PostgreSQL privé comme source de vérité.
-- Authentification serveur et rôles client / administrateur.
-- Stockage objet privé pour les PDF maîtres, couvertures privées et pages dérivées.
-- Routes de lecture protégées par vérification de session et de droit.
-- Déploiement web sur Vercel ; base et stockage fournis séparément.
+- Next.js App Router, React, TypeScript.
+- Supabase Auth + PostgreSQL + Storage privé.
+- PDF source dans le bucket privé `book-sources`.
+- Images des pages dans le bucket privé `book-pages`.
+- Vercel pour le frontend, avec variables Supabase configurées dans chaque environnement.
 
-Le schéma SQL initial est dans `database/migrations`. Il s'agit d'une migration à examiner et appliquer uniquement sur une base privée créée à cet effet ; aucune base de production n'est provisionnée par ce dépôt.
+Le lecteur ne reçoit jamais le PDF maître. Les pages converties sont néanmoins visibles par le navigateur d'un lecteur autorisé : aucune application web ne peut empêcher totalement les captures d'écran ou les photographies.
+
+## Configuration Supabase
+
+1. Créer un projet Supabase.
+2. Exécuter dans l'ordre les migrations `database/migrations/0001` à `0017` dans l'éditeur SQL.
+3. Configurer `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_ANON_KEY` dans l'environnement local et sur l'hébergeur.
+4. Activer la confirmation d'adresse e-mail et configurer les URL de redirection de l'application.
+5. Créer un premier compte via `/fr/register`.
+6. Promouvoir explicitement ce compte administrateur depuis l'éditeur SQL Supabase, après avoir vérifié son adresse :
+
+```sql
+UPDATE public.users
+SET role = 'ADMIN'
+WHERE lower(email) = lower('adresse-admin@exemple.com');
+```
+
+Remplacer l'adresse d'exemple par l'adresse exacte du compte administrateur. Ne jamais donner le rôle ADMIN à un compte non vérifié.
+
+7. Renseigner les instructions marchandes dans `/fr/admin/settings`.
+8. Créer un ouvrage dans `/fr/admin/catalogue`, importer son PDF original, attendre la conversion, contrôler les pages, puis publier.
 
 ## Démarrage local
 
-Prérequis : Node.js 20.9 ou supérieur.
+Prérequis : Node.js 20.9+.
 
 ```bash
 npm install
@@ -43,22 +63,17 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Scripts disponibles : `npm run check:i18n`, `npm run typecheck`, `npm run lint` et `npm run build`.
+Contrôles CI : `npm run check:i18n`, `npm run typecheck`, `npm run lint`, `npm run build` et audit des dépendances de production.
 
-Renseigner les véritables variables d'environnement uniquement dans les paramètres locaux ou dans le gestionnaire de secrets de l'hébergeur. Ne jamais les committer.
+## Sécurité des PDF historiques
+
+Le dépôt a déjà contenu des PDF dans des commits antérieurs. Les règles `.gitignore` ne purgent pas l'historique Git. Avant de remettre le dépôt en public, il faut le passer en privé et réécrire l'historique avec un clone miroir contrôlé. Voir [docs/security-history-remediation.md](docs/security-history-remediation.md).
 
 ## Documentation
 
-- [Charte graphique](docs/brand-guidelines.md)
-- [Architecture multilingue](docs/i18n-architecture.md)
 - [Spécifications fonctionnelles](docs/product-specification.md)
 - [Architecture backend](docs/backend-architecture.md)
+- [Opérations Flipbook](docs/flipbook-operations.md)
 - [Sécurité et exploitation](docs/security-and-operations.md)
+- [Remédiation historique Git](docs/security-history-remediation.md)
 - [Checklist de lancement](docs/launch-checklist.md)
-- [Feuille de route](docs/roadmap.md)
-
-## Sécurité des contenus
-
-Les PDF maîtres, preuves de paiement, exports clients, clés API et identifiants marchands ne doivent jamais être placés dans Git. Le fichier `.gitignore` exclut les PDF pour prévenir les ajouts accidentels.
-
-Les anciens PDF retirés de la branche courante peuvent toutefois rester accessibles dans des commits historiques. Leur purge complète nécessite une réécriture coordonnée de l'historique Git ; cette opération n'est pas effectuée automatiquement ici. Voir [SECURITY.md](SECURITY.md).

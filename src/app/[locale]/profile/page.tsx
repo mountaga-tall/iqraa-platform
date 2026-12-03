@@ -14,8 +14,8 @@ export default async function ProfilePage({ params, searchParams }: Props) {
   const supabase = await createSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect(`/${raw}/login`);
-  const { data: profile } = await supabase.from("users").select("display_name, email").eq("auth_user_id", user.id).maybeSingle();
-  if (!profile) redirect(`/${raw}/login`);
+  const { data: profile } = await supabase.from("users").select("display_name, email, disabled_at").eq("auth_user_id", user.id).maybeSingle();
+  if (!profile || profile.disabled_at) redirect(`/${raw}/login`);
   const en = raw === "en";
   const ar = raw === "ar";
   const text = {

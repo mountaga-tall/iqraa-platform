@@ -35,7 +35,7 @@ export function AuthForm({ locale, mode }: AuthFormProps) {
         const { error: authError } = await supabase.auth.signUp({
           email,
           password,
-          options: { data: { display_name: name }, emailRedirectTo: `${window.location.origin}/${locale}/login` }
+          options: { data: { display_name: name }, emailRedirectTo: `${window.location.origin}/auth/callback?next=/${locale}/account` }
         });
         if (authError) throw authError;
         setMessage(t.checkEmail);

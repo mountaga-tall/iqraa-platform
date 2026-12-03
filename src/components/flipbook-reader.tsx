@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 
 const HTMLFlipBook = dynamic(() => import("react-pageflip"), { ssr: false });
@@ -23,9 +23,7 @@ type FlipPageProps = { page: number; bookId: string; title: string; retryKey: nu
 
 function FlipPage({ page, bookId, title, retryKey }: FlipPageProps) {
   const [failed, setFailed] = useState(false);
-  const src = useMemo(() => `/api/reader/${encodeURIComponent(bookId)}/pages/${page}?v=${retryKey}`, [bookId, page, retryKey]);
-
-  useEffect(() => setFailed(false), [src]);
+  const src = `/api/reader/${encodeURIComponent(bookId)}/pages/${page}?v=${retryKey}`;
 
   return (
     <div className="iqraa-flip-page" data-density="soft">
@@ -51,7 +49,7 @@ export function FlipbookReader({ bookId, title, pageCount, initialPage = 1, loca
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [loadError, setLoadError] = useState(false);
   const t = labels[locale];
-  const safePageCount = Number.isFinite(pageCount) ? Math.max(1, Math.min(pageCount, 2000)) : 1;
+  const safePageCount = Number.isFinite(pageCount) && pageCount > 0 ? Math.min(pageCount, 2000) : 0;
 
   const saveProgress = useCallback(async (page: number) => {
     try {
@@ -149,7 +147,7 @@ export function FlipbookReader({ bookId, title, pageCount, initialPage = 1, loca
             disableFlipByClick={false}
           >
             {Array.from({ length: safePageCount }, (_, index) => (
-              <FlipPage key={index + 1} page={index + 1} bookId={bookId} title={title} retryKey={retryKey} />
+              <FlipPage key={`${index + 1}-${retryKey}`} page={index + 1} bookId={bookId} title={title} retryKey={retryKey} />
             ))}
           </HTMLFlipBook>
         </div>

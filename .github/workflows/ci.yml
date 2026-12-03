@@ -28,7 +28,7 @@ jobs:
         run: npm install --no-fund
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=high
-      - name: Validate translation dictionaries
+      - name: Reject tracked PDF files\n        run: node scripts/check-no-pdfs.mjs\n      - name: Validate translation dictionaries
         run: npm run check:i18n
       - name: Type check
         run: npm run typecheck

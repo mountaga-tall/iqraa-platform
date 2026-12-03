@@ -1,5 +1,8 @@
 import { notFound, redirect } from "next/navigation";
 import { AdminPaymentReview } from "@/components/admin-payment-review";
+import { AdminBookCreate } from "@/components/admin-book-create";
+import { AdminBookImport } from "@/components/admin-book-import";
+import { AdminBookPublish } from "@/components/admin-book-publish";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { isLocale } from "@/i18n/config";
@@ -20,6 +23,7 @@ export default async function AdminPage({ params }: Props) {
   const { data: profile } = await admin.from("users").select("role,disabled_at").eq("id", auth.user.id).maybeSingle();
   if (!profile || profile.role !== "ADMIN" || profile.disabled_at) notFound();
 
+  const { data: books } = await admin.from("books").select("id,slug,author_name,status,page_count,source_object_key").order("created_at", { ascending: false }).limit(100);
   const { data: payments } = await admin.from("payment_submissions").select("id,order_id,method,transaction_reference,payer_phone,submitted_at").eq("status", "SUBMITTED").order("submitted_at", { ascending: true });
   const pending = [];
   for (const payment of payments ?? []) {
@@ -35,6 +39,10 @@ export default async function AdminPage({ params }: Props) {
       <SiteHeader locale={rawLocale} nav={t.nav} brandDescriptor={t.brand.descriptor} />
       <main className="container" style={{ paddingBlock: 40 }}>
         <header className="iqraa-page-heading"><span className="eyebrow">ADMIN</span><h1>{title}</h1></header>
+        <AdminBookCreate locale={rawLocale} />
+        <section style={{ paddingBlock: 36 }}><h2>{rawLocale === "ar" ? "إدارة الكتب" : rawLocale === "en" ? "Book management" : "Gestion des ouvrages"}</h2>
+          {(books ?? []).map((book) => <article className="iqraa-admin-payment" key={book.id}><div><strong>{book.slug}</strong><p>{book.author_name} · {book.status} · {book.page_count ?? 0} pages</p></div>{book.status === "DRAFT" ? <div><AdminBookImport bookId={book.id} locale={rawLocale} /><AdminBookPublish bookId={book.id} locale={rawLocale} /></div> : null}</article>)}
+        </section>
         <h2>{rawLocale === "ar" ? "المدفوعات قيد المراجعة" : rawLocale === "en" ? "Payments awaiting review" : "Paiements à vérifier"}</h2>
         {!pending.length && <div className="catalogue-empty"><p>{rawLocale === "ar" ? "لا توجد مدفوعات معلقة." : rawLocale === "en" ? "No payments are awaiting review." : "Aucun paiement en attente de vérification."}</p></div>}
         <div className="iqraa-admin-list">

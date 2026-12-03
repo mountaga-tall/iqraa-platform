@@ -28,6 +28,7 @@ export default async function BookReaderPage({ params }: Props) {
     .select("id, suspended_at").eq("user_id", profile.id).eq("book_id", bookId).maybeSingle();
   if (!entitlement || entitlement.suspended_at) notFound();
 
+  const { data: progress } = await supabase.from("reading_progress").select("last_page").eq("user_id", profile.id).eq("book_id", bookId).maybeSingle();
   const { data: book } = await supabase.from("books")
     .select("id, book_translations(title), book_pages(page_number, object_key)")
     .eq("id", bookId).maybeSingle();
@@ -37,7 +38,7 @@ export default async function BookReaderPage({ params }: Props) {
   const rows = (book.book_pages as { page_number: number; object_key: string }[] | null) ?? [];
   rows.sort((a, b) => a.page_number - b.page_number);
   const pages: FlipbookPage[] = await Promise.all(rows.map(async (row) => {
-    const { data, error } = await supabase.storage.from("book-pages").createSignedUrl(row.object_key, 90);
+    const { data, error } = await supabase.storage.from("book-pages").createSignedUrl(row.object_key, 3600);
     if (error || !data?.signedUrl) throw new Error("Unable to authorize a Flipbook page.");
     return { src: data.signedUrl, alt: `${translation?.title ?? "IQRAA"} — ${t.page} ${row.page_number}` };
   }));
@@ -51,6 +52,8 @@ export default async function BookReaderPage({ params }: Props) {
     <div className="container"><Link className="text-link" style={{ color: "var(--iqra-green)" }} href={`/${locale}/library`}>← {t.back}</Link></div>
     <FlipbookReader
       pages={pages}
+      initialPage={progress?.last_page ?? 1}
+      onPageChange={(pageNumber) => { fetch(`/api/library/${bookId}/progress`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pageNumber }), keepalive: true }).catch(() => undefined); }}
       title={translation?.title ?? "IQRAA"}
       readerLabel={t.reader}
       previousLabel={t.previous}

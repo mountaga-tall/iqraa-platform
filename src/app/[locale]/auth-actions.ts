@@ -4,15 +4,23 @@ import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { isLocale } from "@/i18n/config";
 
+function validEmail(value: string) {
+  const parts = value.split("@");
+  return parts.length === 2 && Boolean(parts[0]) && Boolean(parts[1]?.includes(".")) && !value.includes(" ");
+}
+
+function appUrl() {
+  const value = process.env.NEXT_PUBLIC_APP_URL ?? "";
+  return value.endsWith("/") ? value.slice(0, -1) : value;
+}
+
 export async function signInAction(formData: FormData) {
   const localeValue = String(formData.get("locale") ?? "fr");
   const locale = isLocale(localeValue) ? localeValue : "fr";
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const password = String(formData.get("password") ?? "");
   const next = String(formData.get("next") ?? "");
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || password.length < 8) {
-    redirect(`/${locale}/login?error=invalid`);
-  }
+  if (!validEmail(email) || password.length < 8) redirect(`/${locale}/login?error=invalid`);
   const supabase = await createSupabaseServerClient();
   const { error } = await supabase.auth.signInWithPassword({ email, password });
   if (error) redirect(`/${locale}/login?error=credentials`);
@@ -20,20 +28,20 @@ export async function signInAction(formData: FormData) {
 }
 
 export async function signUpAction(formData: FormData) {
-  const localeValue = String(formData.get("locale") ?? "fr");
-  const locale = isLocale(localeValue) ? localeValue : "fr";
+  const raw = String(formData.get("locale") ?? "fr");
+  const locale = isLocale(raw) ? raw : "fr";
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const name = String(formData.get("name") ?? "").trim().slice(0, 120);
   const password = String(formData.get("password") ?? "");
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || password.length < 10 || !name) {
-    redirect(`/${locale}/register?error=invalid`);
-  }
+  if (!validEmail(email) || password.length < 10 || !name) redirect(`/${locale}/register?error=invalid`);
   const supabase = await createSupabaseServerClient();
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL?.replace(/\\/$/, "");
+  const baseUrl = appUrl();
   const { error } = await supabase.auth.signUp({
-    email, password, options: {
+    email,
+    password,
+    options: {
       data: { display_name: name },
-      ...(appUrl ? { emailRedirectTo: `${appUrl}/${locale}/auth/callback?next=/${locale}/library` } : {})
+      ...(baseUrl ? { emailRedirectTo: `${baseUrl}/${locale}/auth/callback?next=/${locale}/library` } : {})
     }
   });
   if (error) redirect(`/${locale}/register?error=signup`);
@@ -44,12 +52,12 @@ export async function requestPasswordResetAction(formData: FormData) {
   const raw = String(formData.get("locale") ?? "fr");
   const locale = isLocale(raw) ? raw : "fr";
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
-  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) redirect(`/${locale}/forgot-password?error=invalid`);
+  if (!validEmail(email)) redirect(`/${locale}/forgot-password?error=invalid`);
+  const baseUrl = appUrl();
+  if (!baseUrl) redirect(`/${locale}/forgot-password?error=config`);
   const supabase = await createSupabaseServerClient();
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL?.replace(/\\/$/, "");
-  if (!appUrl) redirect(`/${locale}/forgot-password?error=config`);
   const { error } = await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: `${appUrl}/${locale}/auth/callback?next=/${locale}/reset-password`
+    redirectTo: `${baseUrl}/${locale}/auth/callback?next=/${locale}/reset-password`
   });
   redirect(`/${locale}/forgot-password?sent=${error ? "0" : "1"}`);
 }
@@ -69,8 +77,8 @@ export async function updatePasswordAction(formData: FormData) {
 }
 
 export async function signOutAction(formData: FormData) {
-  const localeValue = String(formData.get("locale") ?? "fr");
-  const locale = isLocale(localeValue) ? localeValue : "fr";
+  const raw = String(formData.get("locale") ?? "fr");
+  const locale = isLocale(raw) ? raw : "fr";
   const supabase = await createSupabaseServerClient();
   await supabase.auth.signOut();
   redirect(`/${locale}`);

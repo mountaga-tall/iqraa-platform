@@ -26,8 +26,8 @@ export default async function LibraryPage({ params }: Props) {
   const books = (entitlements ?? []).map((entry: any) => ({
     id: entry.book_id,
     suspended: Boolean(entry.suspended_at),
-    title: entry.books?.book_translations?.[0]?.title ?? "IQRAA",
-    description: entry.books?.book_translations?.[0]?.description ?? "",
+    title: (entry.books?.book_translations ?? []).find((item: any) => item.locale === raw)?.title ?? entry.books?.book_translations?.[0]?.title ?? "IQRAA",
+    description: (entry.books?.book_translations ?? []).find((item: any) => item.locale === raw)?.description ?? entry.books?.book_translations?.[0]?.description ?? "",
     pages: entry.books?.book_pages?.[0]?.count ?? 0
   }));
   return <main className="container library-page">

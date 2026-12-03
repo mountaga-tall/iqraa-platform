@@ -62,3 +62,16 @@ Renseigner les véritables variables d'environnement uniquement dans les paramè
 Les PDF maîtres, preuves de paiement, exports clients, clés API et identifiants marchands ne doivent jamais être placés dans Git. Le fichier `.gitignore` exclut les PDF pour prévenir les ajouts accidentels.
 
 Les anciens PDF retirés de la branche courante peuvent toutefois rester accessibles dans des commits historiques. Leur purge complète nécessite une réécriture coordonnée de l'historique Git ; cette opération n'est pas effectuée automatiquement ici. Voir [SECURITY.md](SECURITY.md).
+
+
+## Développement sur branche dédiée
+
+La construction complète est en cours sur la branche feat/iqraa-full-platform-flipbook et la PR #3. Elle ajoute progressivement les parcours de compte, catalogue, commande, paiement manuel, administration et lecteur Flipbook protégé. Cette branche n'est pas encore prête pour la production : migrations, variables Supabase, tests réels, sécurité de l'historique Git et déploiement restent à valider.
+
+## Guides complémentaires
+
+- Installation et configuration : docs/deployment-setup.md
+- Implémentation Flipbook : docs/flipbook-implementation.md
+- Purge des PDF historiques : docs/security-history-purge.md
+
+Les migrations SQL versionnées doivent être appliquées dans l'ordre sur un projet Supabase privé de test. Aucune base de production ni aucun compte marchand n'est provisionné par ce dépôt.

@@ -20,8 +20,9 @@ export function PaymentSubmissionForm({ locale, orderId, labels, action }: Props
     try {
       const file = formData.get("proof");
       if (file instanceof File && file.size > 0) {
+        const mime = file.type || (file.name.toLowerCase().endsWith(".pdf") ? "application/pdf" : "");
         const allowed = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
-        if (!allowed.includes(file.type) || file.size > 5 * 1024 * 1024) {
+        if (!allowed.includes(mime) || file.size > 5 * 1024 * 1024) {
           setStatus("Preuve invalide : image ou PDF, 5 Mo maximum.");
           setBusy(false);
           return;
@@ -32,7 +33,7 @@ export function PaymentSubmissionForm({ locale, orderId, labels, action }: Props
         const safeName = file.name.replace(/[^a-z0-9._-]/gi, "_").slice(-80);
         const proofKey = `${user.id}/${orderId}/${Date.now()}-${safeName}`;
         const upload = await supabase.storage.from("payment-proofs").upload(proofKey, file, {
-          contentType: file.type, upsert: false
+          contentType: mime, upsert: false
         });
         if (upload.error) throw upload.error;
         formData.set("proofKey", proofKey);

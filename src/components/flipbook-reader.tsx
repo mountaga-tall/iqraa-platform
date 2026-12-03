@@ -1,7 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import HTMLFlipBook from "react-pageflip";
+import dynamic from "next/dynamic";
+
+const HTMLFlipBook = dynamic(() => import("react-pageflip"), { ssr: false });
 
 type FlipbookReaderProps = {
   bookId: string;
@@ -41,7 +43,7 @@ function FlipPage({ page, bookId, title, retryKey }: FlipPageProps) {
 }
 
 export function FlipbookReader({ bookId, title, pageCount, initialPage = 1, locale = "fr" }: FlipbookReaderProps) {
-  const flipRef = useRef<{ pageFlip: () => { flipNext: () => void; flipPrev: () => void; turnToPage: (page: number) => void } } | null>(null);
+  const flipRef = useRef<any>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [currentPage, setCurrentPage] = useState(Math.min(Math.max(initialPage, 1), Math.max(pageCount, 1)));
   const [zoom, setZoom] = useState(1);
@@ -70,12 +72,12 @@ export function FlipbookReader({ bookId, title, pageCount, initialPage = 1, loca
     void saveProgress(page);
   }, [safePageCount, saveProgress]);
 
-  const goTo = (page: number) => {
+  const goTo = useCallback((page: number) => {
     const bounded = Math.min(Math.max(page, 1), safePageCount);
     flipRef.current?.pageFlip().turnToPage(bounded - 1);
     setCurrentPage(bounded);
     void saveProgress(bounded);
-  };
+  }, [safePageCount, saveProgress]);
 
   const toggleFullscreen = async () => {
     if (!containerRef.current) return;

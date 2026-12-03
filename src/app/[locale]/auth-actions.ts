@@ -36,6 +36,34 @@ export async function signUpAction(formData: FormData) {
   redirect(`/${locale}/login?registered=1`);
 }
 
+export async function requestPasswordResetAction(formData: FormData) {
+  const raw = String(formData.get("locale") ?? "fr");
+  const locale = isLocale(raw) ? raw : "fr";
+  const email = String(formData.get("email") ?? "").trim().toLowerCase();
+  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) redirect(`/${locale}/forgot-password?error=invalid`);
+  const supabase = await createSupabaseServerClient();
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL;
+  if (!appUrl) redirect(`/${locale}/forgot-password?error=config`);
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: `${appUrl}/${locale}/auth/callback?next=/${locale}/reset-password`
+  });
+  redirect(`/${locale}/forgot-password?sent=${error ? "0" : "1"}`);
+}
+
+export async function updatePasswordAction(formData: FormData) {
+  const raw = String(formData.get("locale") ?? "fr");
+  const locale = isLocale(raw) ? raw : "fr";
+  const password = String(formData.get("password") ?? "");
+  const confirmation = String(formData.get("confirmation") ?? "");
+  if (password.length < 10 || password !== confirmation) redirect(`/${locale}/reset-password?error=invalid`);
+  const supabase = await createSupabaseServerClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect(`/${locale}/login?error=session`);
+  const { error } = await supabase.auth.updateUser({ password });
+  if (error) redirect(`/${locale}/reset-password?error=update`);
+  redirect(`/${locale}/login?password=updated`);
+}
+
 export async function signOutAction(formData: FormData) {
   const localeValue = String(formData.get("locale") ?? "fr");
   const locale = isLocale(localeValue) ? localeValue : "fr";

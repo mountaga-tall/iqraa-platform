@@ -3,6 +3,8 @@ import { reviewPaymentAction } from "../../commerce-actions";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { isLocale } from "@/i18n/config";
 
+type PaymentRow = { id: string; method: string; transaction_reference: string; payer_phone: string | null; submitted_at: string; orders: { order_number: number; total_amount: number; order_items: { book_title_snapshot: string }[] } | null };
+
 type Props = { params: Promise<{ locale: string }> };
 export default async function AdminPaymentsPage({ params }: Props) {
   const { locale: raw } = await params;
@@ -17,9 +19,9 @@ export default async function AdminPaymentsPage({ params }: Props) {
     .eq("status", "SUBMITTED").order("submitted_at", { ascending: true });
   return <main className="container admin-page">
     <span className="eyebrow">IQRAA · Administration</span><h1>Vérification des paiements</h1>
-    <p>Vérifiez chaque référence dans le compte marchand Wave ou Orange Money avant de valider. Une capture d'écran ne constitue pas une preuve suffisante.</p>
+    <p>Vérifiez chaque référence dans le compte marchand Wave ou Orange Money avant de valider. Une capture d’écran ne constitue pas une preuve suffisante.</p>
     {!submissions?.length ? <div className="catalogue-empty"><h2>Aucun paiement en attente</h2></div> :
-      <div className="admin-list">{submissions.map((item: any) => <article className="admin-payment" key={item.id}>
+      <div className="admin-list">{(submissions as PaymentRow[]).map((item) => <article className="admin-payment" key={item.id}>
         <div><strong>Commande #{item.orders?.order_number}</strong><p>{item.orders?.order_items?.[0]?.book_title_snapshot}</p>
           <p>{item.method === "WAVE" ? "Wave" : "Orange Money"} · {item.transaction_reference}</p>
           <p>{item.payer_phone || "Téléphone non renseigné"} · {new Date(item.submitted_at).toLocaleString("fr-CI")}</p></div>

@@ -6,7 +6,7 @@ import { isLocale } from "@/i18n/config";
 const labels = {
   fr: { title: "Heureux de vous retrouver", intro: "Connectez-vous pour retrouver vos ouvrages.", email: "Adresse e-mail", password: "Mot de passe", submit: "Se connecter", register: "Créer un compte", forgot: "Mot de passe oublié ?", error: "Identifiants invalides ou connexion impossible.", success: "Compte créé. Vérifiez votre boîte mail si une confirmation est demandée." },
   en: { title: "Welcome back", intro: "Sign in to access your books.", email: "Email address", password: "Password", submit: "Sign in", register: "Create an account", forgot: "Forgot password?", error: "Invalid credentials or sign-in failed.", success: "Account created. Check your inbox if confirmation is required." },
-  ar: { title: "مرحباً بعودتك", intro: "سجّل الدخول للوصول إلى كتبك.", email: "البريد الإلكتروني", password: "كلمة المرور", submit: "تسجيل الدخول", register: "نسيت كلمة المرور؟", forgot: "نسيت كلمة المرور؟", error: "بيانات الدخول غير صحيحة أو تعذّر تسجيل الدخول.", success: "تم إنشاء الحساب. تحقق من بريدك الإلكتروني إذا طُلب التأكيد." }
+  ar: { title: "مرحباً بعودتك", intro: "سجّل الدخول للوصول إلى كتبك.", email: "البريد الإلكتروني", password: "كلمة المرور", submit: "تسجيل الدخول", register: "إنشاء حساب", forgot: "نسيت كلمة المرور؟", error: "بيانات الدخول غير صحيحة أو تعذّر تسجيل الدخول.", success: "تم إنشاء الحساب. تحقق من بريدك الإلكتروني إذا طُلب التأكيد." }
 } as const;
 
 type Props = { params: Promise<{ locale: string }>; searchParams: Promise<{ error?: string; registered?: string; next?: string }> };
